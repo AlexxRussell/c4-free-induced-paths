@@ -1,0 +1,1770 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{fact}[theorem]{Fact}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Ex}{\mathbb{E}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\Inv}{\mathrm{Inv}}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\pathop}{path}
+
+\raggedbottom
+\setlength{\emergencystretch}{3em}
+\hypersetup{pdftitle={Long induced paths in C4-free graphs},pdfauthor={Alexander J. D. Russell},bookmarksnumbered=true}
+\begin{document}
+
+\title{Long induced paths in $C_4$-free graphs}
+
+\author{Alexander J. D. Russell}
+\thanks{ORCID: \href{https://orcid.org/0009-0005-1759-4460}{0009-0005-1759-4460}}
+
+\date{15 December 2026}
+
+\begin{abstract}
+We prove that for every integer $k\ge 2^{256}$, every finite $C_4$-free graph
+of average degree at least $2k+4$ contains an induced path on at least
+$\lfloor k\log k/40\rfloor$ vertices. Consequently, $C_4$-free graphs of
+average degree $d$ contain induced paths on $\Omega(d\log d)$ vertices. To our
+knowledge this is the first superlinear bound for $C_4$-free graphs, and for
+graphs of girth $5$ (indeed of any girth from $5$ to $20$); for comparison, the
+orthogonal polarity graphs show that the correct order for $C_4$-free graphs is
+at most $O(d^{3/2})$. As corollaries, graphs of girth at least $5$ and
+chromatic number $\chi$ contain induced paths of length $\Omega(\chi\log\chi)$.
+This confirms the induced-path conjecture of Aravind, Cambie, Cames van
+Batenburg, de Joannis de Verclos, Kang and Patel for all graphs of girth at
+least $5$; they had established it (indeed for induced cycles) for regular
+graphs of girth at least $5$ and for graphs of girth at least $21$. Also,
+Conjecture~133 of
+\emph{Written on the Wall II} holds for all connected $C_4$-free graphs whose
+average local independence number exceeds an explicit (very large) threshold.
+The proof combines a degeneracy argument, a non-backtracking random walk
+across an unbalanced cut, and a random greedy process in which additional
+random deletions equalize the probability that each vertex is removed.
+\end{abstract}
+
+\maketitle
+
+%======================================================================
+\section{Introduction}\label{sec:intro}
+%======================================================================
+
+All graphs are finite and simple. A graph is \emph{$C_4$-free} if it contains
+no cycle of length four as a (not necessarily induced) subgraph; triangles are
+allowed. The \emph{order} of a path is its number of vertices, and its
+\emph{length} is its number of edges. For a graph $G$ let $p(G)$ denote the
+maximum order of an induced path in $G$ (with $p(G)=0$ for the empty graph).
+Logarithms are natural.
+
+Large average degree alone does not force long induced paths: complete graphs
+and complete bipartite graphs have $p\le 3$. Excluding a complete bipartite
+graph changes this. Hunter, Milojevi\'c, Sudakov and Tomon
+\cite[Lemma~2.2]{HMST} proved that a $K_{s,s}$-free graph of minimum degree at
+least $d$ contains an induced path of length at least $d^{1/(2s)}/(2s)$, using
+a random walk started from the stationary distribution together with the fact
+that such a walk has the same distribution as its reversal. For $C_4=K_{2,2}$
+much more is known. Aravind, Cambie, Cames van Batenburg, de Joannis de
+Verclos, Kang and Patel \cite{ACP} proved that every $C_4$-free graph of
+minimum degree $d\ge2$ contains an induced cycle of length at least $d+1$
+\cite[Lemma~13]{ACP}, that every graph of girth at least $5$ and minimum
+degree $d\ge 2$ contains $d!$ distinct induced paths of order $d+2$ starting at
+any vertex \cite[Lemma~16]{ACP}, and that every graph of girth at least
+$16k+5$ and minimum degree $d\ge2$ contains an induced cycle of length at least
+$3+d(d-1)^k$ \cite[Theorem~14]{ACP}; in particular girth at least $21$ forces
+induced cycles of length $\Omega(d^2)$. (Throughout, we use the numbering of
+the arXiv version \texttt{1912.13328v2} of \cite{ACP}.) For graphs of girth
+between $5$ and $20$, and for $C_4$-free graphs in general, we are not aware of
+any previous bound for induced paths that is superlinear in the degree.
+
+Our main result is the following.
+
+\begin{theorem}\label{thm:main}
+Let $k\ge 2^{256}$ be an integer and put $T=\lfloor k\log k/40\rfloor$. Every
+nonempty $C_4$-free graph of average degree at least $2k+4$ contains an induced
+path of order at least $T$.
+\end{theorem}
+
+\begin{corollary}\label{cor:dlogd}
+For every real $d\ge 2^{258}$, every $C_4$-free graph of average degree at
+least $d$ contains an induced path of order at least $d\log d/100$. In
+particular, there is an absolute constant $c>0$ such that every $C_4$-free
+graph of average degree $d\ge 2$ contains an induced path of order at least
+$c\, d\log d$.
+\end{corollary}
+
+The last sentence follows from the first because every graph of average degree
+at least $2$ contains an edge, and so an induced path of order $2$; one may take
+$c=\min\{1/100,\,2/(2^{258}\log 2^{258})\}$.
+
+Every graph of average degree $d$ contains an induced subgraph of minimum
+degree at least $d/2$ (delete vertices of degree less than $d/2$ one by one),
+and minimum degree $d$ implies average degree $d$; so up to the value of the
+constant it makes no difference whether Corollary~\ref{cor:dlogd} is phrased
+with average or with minimum degree.
+
+\subsection*{A bound for all degrees}
+Theorem~\ref{thm:main} requires an enormous degree. In Section~\ref{sec:linear}
+we complement it with an elementary deterministic bound valid for every
+$d\ge3$: a $C_4$-free graph whose average local independence number exceeds
+$d$ (in particular a graph of girth at least $5$ and average degree greater
+than $d$) contains an induced path of order greater than $d-2-\frac14\log d$;
+see Theorem~\ref{thm:linear}. We also record a short deterministic rotation
+argument (Proposition~\ref{prop:rooted}) showing that if every vertex other
+than a prescribed root $v$ has local independence number at least $k\ge4$, then
+$G$ contains an induced path starting at $v$ of order at least $k+3$.
+
+\subsection*{Upper bounds}
+Let $f(d)$ be the largest integer such that every $C_4$-free graph of average
+degree at least $d$ has an induced path of order $f(d)$. The Erd\H{o}s--R\'enyi
+orthogonal polarity graph $ER_q$ ($q$ a prime power) is $C_4$-free, has all
+degrees in $\{q,q+1\}$, and has independence number $O(q^{3/2})$; Mubayi and
+Williford \cite{MW} showed that this is the correct order of magnitude. Since
+an induced path of order $m$ contains an independent set of size
+$\lceil m/2\rceil$, it follows that $f(d)=O(d^{3/2})$; see
+Proposition~\ref{prop:upper} for a self-contained proof. Thus
+\[
+  c\,d\log d\;\le\; f(d)\;\le\; C\,d^{3/2}
+\]
+for $d\ge2$. We do not claim that either bound is of the correct order.
+The lower bound, however, cannot be improved cheaply: we show in
+Proposition~\ref{prop:barrier} that any bound $f(d)/(d\log d)\to\infty$ would
+improve the upper bound $r(C_4,K_m)=O(m^2/\log^2m)$ on the cycle--complete
+Ramsey numbers, which goes back to 1978, and that a bound
+$f(d)\ge d^{1+\varepsilon}$ would prove a conjecture of Erd\H{o}s on
+$r(C_4,K_m)$. The
+graphs $ER_q$ contain triangles, and we do not know whether a bound of order
+$d^{3/2}$ is attained by graphs of girth at least $5$. In this direction,
+Aravind et al.\ remark after \cite[Theorem~14]{ACP}, concerning induced cycles
+in graphs of girth at least $5$, that
+``it is conceivable for $k = 0$ that one could guarantee an induced cycle of
+length $\Omega(d^{3/2})$ as $d\to\infty$, which would be best possible for
+infinitely many values of $d$, due to the Erd\H{o}s-Renyi orthogonal polarity
+graph, cf.\ e.g.\ [18].'' (Here $[18]$ is \cite{MW}.)
+
+\subsection*{Chromatic number}
+Aravind et al.\ \cite{ACP} stated the following conjecture.
+
+\begin{conjecture}[{\cite[Conjecture~6]{ACP}}]\label{conj:acp}
+``There is some $c > 0$ such that every triangle-free graph of chromatic
+number $\chi$ contains an induced path of length at least $c\chi\log\chi$.''
+\end{conjecture}
+
+They note that, if true, this would be sharp up to the value of $c$, and they
+prove the corresponding statement for induced cycles in regular $C_4$-free
+graphs and in graphs of girth at least $21$ \cite[Theorem~8]{ACP}. A
+$\chi$-vertex-critical subgraph has minimum degree at least $\chi-1$, so
+Theorem~\ref{thm:main} yields the following (Corollary~\ref{cor:chi} below).
+
+\begin{corollary}\label{cor:chi-intro}
+There is a constant $c>0$ such that every $C_4$-free graph of chromatic number
+$\chi\ge2$ contains an induced path of length at least $c\chi\log\chi$. In
+particular, Conjecture~\ref{conj:acp} holds for graphs of girth at least $5$.
+\end{corollary}
+
+Conjecture~\ref{conj:acp} concerns triangle-free graphs; our result covers the
+triangle-free graphs that are also $C_4$-free, that is, graphs of girth at
+least $5$, and in addition all $C_4$-free graphs with triangles. It says
+nothing about triangle-free graphs containing $C_4$.
+
+\subsection*{An application to a Graffiti.pc conjecture}
+For a graph $G$ write $l(G)=\frac{1}{|V(G)|}\sum_{v}\alpha(G[N(v)])$ for the
+average local independence number, $\rad(G)$ for the radius and
+$\pathop(G)=p(G)$. Conjecture~133 of \emph{Written on the Wall II}
+(DeLaVi\~na and Graffiti.pc) asserts that $\pathop(G)\ge \rad(G)+l(G)$ for
+every connected $C_4$-free graph $G$. Combining Theorem~\ref{thm:main} with the
+classical inequality $\pathop(G)\ge 2\rad(G)-1$ of Erd\H{o}s, Saks and
+S\'os \cite[Theorem~2.2]{ESS} (whose proof there is due to F.~Chung), we show
+in Corollary~\ref{cor:wow} that the conjecture holds, with strict inequality,
+for every connected $C_4$-free graph with $l(G)\ge 2^{257}+4$. We make no
+claim for smaller values of $l(G)$.
+
+\subsection*{Related work}
+Induced subdivisions in graphs of large degree and forbidden bipartite
+subgraphs have recently been studied intensively. Hunter, Milojevi\'c,
+Morawski and Sudakov \cite{HMMS} prove nearly tight bounds for induced
+subdivisions of $K_h$ in $K_{s,t}$-free graphs and in $C_{2k}$-free graphs, and
+Gir\~ao and Hunter \cite{GH} and Kuang and Wang \cite{KW} find induced
+subdivisions of $K_{d+1}$ in graphs of minimum degree $d$ and sufficiently
+large constant girth. Random and depth-first-search based methods for long induced paths and cycles
+in random graphs and expanders appear in work of Dragani\'c, Glock and
+Krivelevich \cite{DGK}, Dragani\'c and Keevash \cite{DK}, Diskin, Lichev,
+Krivelevich and Markbreit \cite{DLKM} (who obtain induced cycles of length
+$\Omega\bigl((n/d)\log(d/\lambda)\bigr)$ in $(n,d,\lambda)$-graphs with
+$\lambda\le c_1 d$), and Wang and Wang \cite{WW} (who use a spread method to
+show that the largest induced cycle in the random $d$-regular graph $G_{n,d}$
+has order $\Theta((n\log d)/d)$ with high probability). Those results rely on
+spectral pseudorandomness or randomness and regularity; as far as we can see,
+none of them implies Theorem~\ref{thm:main} for arbitrary (possibly irregular
+and non-expanding) $C_4$-free graphs.
+
+\subsection*{Outline of the proof}
+Suppose $p(G)<T$. A longest induced path cannot be extended at its end, and
+in a $C_4$-free graph each path vertex can block at most one neighbour of the
+end; hence $G$ is $T$-degenerate (Section~\ref{sec:prelim}). A
+non-backtracking random walk then shows that $e(X,Y)\le 4T^3|X|+|Y|$ for all
+disjoint vertex sets $X,Y$ (Lemma~\ref{lem:cut}); this lets us delete the
+vertices of large degree. A
+path-growing separator and a greedy clean-up reduce to an induced subgraph $J$
+with minimum degree at least $k$ and at most $k^{24}$ vertices
+(Section~\ref{sec:reduce}). In $J$ we grow a random induced path greedily:
+from the current end $x$ we move to a uniformly random available vertex of a
+fixed $k$-subset $S_x\subseteq N(x)$ and then make $N(x)$ unavailable. The
+proof proceeds in blocks of about $k^{1/3}$ steps. At the end of each block we
+delete further available vertices at random so that every available vertex is
+removed with the same probability $q$. Then the number of available vertices of
+each $S_u$ decays like $(1-q)^i$, while the number of ``dangerous'' edges, which
+form a matching by $C_4$-freeness, decays like $(1-q)^{2i}$. A supermartingale
+argument and a union bound over the polynomially many statistics show that
+with positive probability the process survives for $\Theta(k\log k)$ steps
+(Section~\ref{sec:random}). The numerical inequalities are collected in
+Appendix~\ref{app:numerics}.
+
+%======================================================================
+\section{Notation and elementary facts}\label{sec:prelim}
+%======================================================================
+
+For a graph $G$ and $v\in V(G)$, $N(v)=N_G(v)$ is the neighbourhood and
+$N[v]=N(v)\cup\{v\}$; for $U\subseteq V(G)$, $N[U]=\bigcup_{u\in U}N[u]$. We
+write $e(G)=|E(G)|$, $\delta(G)$ and $\Delta(G)$ for the minimum and maximum
+degree, and for disjoint $X,Y\subseteq V(G)$, $e(X,Y)$ is the number of edges
+with one end in $X$ and the other in $Y$. The average degree of a nonempty
+graph is $2e(G)/|V(G)|$. A sequence $(v_1,\dots,v_t)$ of distinct vertices is
+an \emph{induced path} if $v_iv_j\in E(G)$ exactly when $|i-j|=1$. If $H$ is an
+induced subgraph of $G$, every induced path of $H$ is an induced path of $G$;
+hence $p(H)\le p(G)$.
+
+\begin{fact}\label{fact:c4}
+A graph is $C_4$-free if and only if any two distinct vertices, adjacent or
+not, have at most one common neighbour.
+\end{fact}
+
+\begin{proof}
+If distinct $x,y$ have distinct common neighbours $a,b$, then $a,b\notin\{x,y\}$
+and $xayb$ is a $4$-cycle. Conversely a $4$-cycle $xayb$ gives the two common
+neighbours $a,b$ of $x$ and $y$.
+\end{proof}
+
+\begin{lemma}[Endpoint lemma]\label{lem:endpoint}
+Let $H$ be a nonempty $C_4$-free graph and $t=p(H)$. Then $H$ has a vertex of
+degree at most $\max\{t-1,2\}$.
+\end{lemma}
+
+\begin{proof}
+If $t=1$, $H$ has no edges. If $t=2$, every component of $H$ is complete
+(if $u,w$ are nonadjacent vertices of one component, the first three vertices
+of a shortest $u$--$w$ path form an induced path of order $3$), and since $K_4$
+contains a $4$-cycle, every component has at most three vertices; so all
+degrees are at most $2$.
+
+Let $t\ge3$ and let $(v_1,\dots,v_t)$ be an induced path of order $t$. Every
+neighbour $w$ of $v_t$ other than $v_{t-1}$ lies outside the path (the path is
+induced), and since $(v_1,\dots,v_t,w)$ is not an induced path, $w$ is
+adjacent to some $v_i$ with $i\le t-1$. We count such $w$ according to $i$.
+\begin{itemize}
+\item $i=t-1$: then $w$ is a common neighbour of the adjacent vertices
+$v_{t-1},v_t$; by Fact~\ref{fact:c4} there is at most one such $w$ (it forms a
+triangle with $v_{t-1}v_t$).
+\item $i=t-2$: $v_{t-1}$ is already a common neighbour of $v_{t-2}$ and $v_t$,
+so no $w\ne v_{t-1}$ is adjacent to both.
+\item $i\le t-3$: $v_i\ne v_t$, so at most one $w$ is a common neighbour of
+$v_i$ and $v_t$.
+\end{itemize}
+Hence $\deg(v_t)\le 1+1+0+(t-3)=t-1$.
+\end{proof}
+
+\begin{corollary}[Degeneracy orientation]\label{cor:orient}
+Let $T\ge4$ be an integer and $G$ a $C_4$-free graph with $p(G)<T$. Then $G$
+has an orientation in which every vertex has out-degree at most $T$. In
+particular $e(H)\le T|V(H)|$ for every subgraph $H$ of $G$.
+\end{corollary}
+
+\begin{proof}
+Every nonempty induced subgraph $H$ of $G$ satisfies $p(H)\le T-1$, so by
+Lemma~\ref{lem:endpoint} it has a vertex of degree at most
+$\max\{T-2,2\}\le T$. Choose $v_1$ of degree at most $T$ in $G$, then $v_2$ of
+degree at most $T$ in $G-v_1$, and so on, and orient every edge $v_iv_j$ with
+$i<j$ from $v_i$ to $v_j$. The out-degree of $v_i$ is its degree in
+$G[\{v_i,\dots,v_n\}]$, at most $T$. Every edge of a subgraph $H$ is an
+out-edge of one of its vertices, so $e(H)\le T|V(H)|$.
+\end{proof}
+
+We write $x\to y$ if $xy$ is an edge oriented from $x$ to $y$.
+
+%======================================================================
+\section{An unbalanced cut lemma}\label{sec:cut}
+%======================================================================
+
+\begin{lemma}\label{lem:cut}
+Let $T\ge4$ be an integer, let $G$ be a $C_4$-free graph with $p(G)<T$, and
+put $M=4T^3$. Then for all disjoint $X,Y\subseteq V(G)$,
+\begin{equation}\label{eq:cut}
+  e(X,Y)\le M|X|+|Y|.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix the orientation of Corollary~\ref{cor:orient}. Suppose that
+\eqref{eq:cut} fails for $X,Y$.
+
+\emph{Pruning.} For $X'\subseteq X$, $Y'\subseteq Y$ put
+$\varphi(X',Y')=e(X',Y')-M|X'|-|Y'|$, so $\varphi(X,Y)>0$. As long as some
+$x\in X'$ has at most $M$ neighbours in $Y'$, or some $y\in Y'$ has at most one
+neighbour in $X'$, delete it; this changes $\varphi$ by $M-\deg_{Y'}(x)\ge0$,
+respectively $1-\deg_{X'}(y)\ge0$. The process ends with sets $X_B,Y_B$ such
+that $\varphi(X_B,Y_B)>0$. Let $B$ be the bipartite graph on $X_B\cup Y_B$
+whose edges are the edges of $G$ between $X_B$ and $Y_B$. Then $e(B)>0$, every
+$x\in X_B$ has $\deg_B(x)\ge M+1$ and every $y\in Y_B$ has $\deg_B(y)\ge2$.
+Since $B\subseteq G$, $B$ is $C_4$-free.
+
+\emph{The walk.} Choose an ordered pair $(Z_1,Z_2)$ uniformly among the
+$2e(B)$ ordered pairs of adjacent vertices of $B$, and for $2\le i\le T-1$
+choose $Z_{i+1}$ uniformly from $N_B(Z_i)\setminus\{Z_{i-1}\}$, which is
+nonempty because all degrees in $B$ are at least $2$. A sequence
+$(z_1,\dots,z_T)$ with $z_iz_{i+1}\in E(B)$ and $z_{i+1}\ne z_{i-1}$ for all
+relevant $i$ (a non-backtracking walk) is the outcome with probability
+\[
+  \frac{1}{2e(B)}\prod_{i=2}^{T-1}\frac{1}{\deg_B(z_i)-1},
+\]
+and all other sequences have probability $0$. Reversal
+$(z_1,\dots,z_T)\mapsto(z_T,\dots,z_1)$ is a bijection of the set of
+non-backtracking walks with $T$ vertices that preserves the multiset of interior
+vertices, hence preserves this probability. Therefore $(Z_T,\dots,Z_1)$ has the
+same distribution as $(Z_1,\dots,Z_T)$. Note also that $Z_1$ determines on
+which side of $B$ every $Z_m$ lies, since the walk alternates sides.
+
+\begin{claim}\label{cl:spread}
+For $1\le i$ and $i+2\le j\le T$, for every vertex $w$, and for every outcome
+of $(Z_1,\dots,Z_i)$ of positive probability,
+$\Prob(Z_j=w\mid Z_1,\dots,Z_i)\le 1/M$.
+\end{claim}
+
+\begin{proof}[Proof of Claim~\ref{cl:spread}]
+First, if $m\ge1$ and $Z_m\in X_B$, then for every vertex $w'$,
+$\Prob(Z_{m+1}=w'\mid Z_1,\dots,Z_m)\le 1/M$: for $m=1$, $Z_2$ is uniform on
+$N_B(Z_1)$ (an edge chosen uniformly among those with tail $Z_1$), a set of
+size at least $M+1$; for $m\ge2$, $Z_{m+1}$ is uniform on a set of size at
+least $(M+1)-1$.
+
+If $Z_{j-1}\in X_B$ (an event determined by $Z_1$), condition further on
+$Z_1,\dots,Z_{j-1}$ and use the first observation with $m=j-1\ge i$. If
+$Z_{j-1}\in Y_B$, then $Z_{j-2}\in X_B$; condition on $Z_1,\dots,Z_{j-2}$
+(note $j-2\ge i$). If $w=Z_{j-2}$ then $Z_j\ne w$ by the non-backtracking rule.
+Otherwise $Z_j=w$ forces $Z_{j-1}$ to be a common neighbour of $Z_{j-2}$ and
+$w$, of which there is at most one, say $c$, by Fact~\ref{fact:c4}; and
+$\Prob(Z_{j-1}=c\mid Z_1,\dots,Z_{j-2})\le1/M$ by the first observation with
+$m=j-2$. Averaging over the additional conditioning proves the claim.
+\end{proof}
+
+\emph{Union bound.} For $1\le i<j\le T$ with $j\ge i+2$ consider the events
+(a) $Z_i=Z_j$; (b) $Z_i\to Z_j$; (c) $Z_j\to Z_i$. By the claim (with
+$w=Z_i$), (a) has probability at most $1/M$. For (b), condition on
+$Z_1,\dots,Z_i$: the vertex $Z_i$ has at most $T$ out-neighbours, each equal
+to $Z_j$ with conditional probability at most $1/M$, so (b) has probability at
+most $T/M$. For (c), put $Z'_m=Z_{T+1-m}$; then (c) is the event
+$Z'_{T+1-j}\to Z'_{T+1-i}$, where $(T+1-i)-(T+1-j)=j-i\ge2$, and since
+$(Z'_m)$ has the same distribution as $(Z_m)$, its probability equals that of
+$Z_{T+1-j}\to Z_{T+1-i}$, which is at most $T/M$ by (b). Summing over at most
+$\binom T2$ pairs, the probability that some event (a)--(c) occurs is at most
+\[
+  \binom T2\frac{1+2T}{M}=\frac{(T-1)(2T+1)}{8T^2}<\frac14.
+\]
+If none of them occurs, the vertices $Z_1,\dots,Z_T$ are distinct (consecutive
+ones are adjacent, hence distinct), consecutive ones are adjacent in $G$, and
+non-consecutive ones are non-adjacent in $G$, because every edge of $G$ is
+oriented one way or the other. Thus $(Z_1,\dots,Z_T)$ is an induced path of
+order $T$ in $G$, contradicting $p(G)<T$.
+\end{proof}
+
+\begin{remark}
+The use of reversal symmetry to control edges pointing backwards in the
+orientation is closely related to the stationary random walk argument of
+\cite[Lemma~2.2]{HMST}. The new point here is the two-step estimate of
+Claim~\ref{cl:spread}, which exploits the very unequal degree conditions on the
+two sides of the cut.
+\end{remark}
+
+%======================================================================
+\section{Reduction to bounded degree and polynomial order}\label{sec:reduce}
+%======================================================================
+
+\emph{Standing assumptions for Sections~\ref{sec:reduce}
+and~\ref{sec:random}.} Fix an integer $k\ge2^{256}$, put
+$T=\lfloor k\log k/40\rfloor$, and let $G$ be a nonempty $C_4$-free graph on
+$n$ vertices with average degree at least $2k+4$, so $e(G)\ge(k+2)n$. Suppose,
+for a contradiction, that $p(G)<T$. By \eqref{A:T} in
+Appendix~\ref{app:numerics}, $4k\le T\le k^2$; in particular $T\ge4$, so
+Corollary~\ref{cor:orient} and Lemma~\ref{lem:cut} apply, and
+$e(H)\le T|V(H)|$ for every subgraph $H$ of $G$. Put
+\[
+  M=4T^3,\qquad \Delta=k^{10},\qquad C=T(\Delta+1)\Delta .
+\]
+
+\begin{lemma}[Bounded maximum degree]\label{lem:maxdeg}
+$G$ has a nonempty induced subgraph $G_1$ with $\Delta(G_1)\le\Delta$ and
+$2e(G_1)\ge(2k+1)|V(G_1)|$.
+\end{lemma}
+
+\begin{proof}
+Let $X=\{v:\deg_G(v)>\Delta\}$ and $Y=V(G)\setminus X$. Since
+$\sum_v\deg_G(v)=2e(G)\le 2Tn$, we have $|X|\Delta\le 2Tn$. The edges of $G$
+not contained in $Y$ are those inside $X$, at most $T|X|$ of them, and those
+between $X$ and $Y$, at most $M|X|+|Y|$ by Lemma~\ref{lem:cut}. Hence
+\[
+  e(G[Y])\ge (k+2)n-(T+M)|X|-n\ge (k+1)n-\frac{2T(T+M)}{\Delta}\,n
+  \ge \bigl(k+\tfrac12\bigr)n,
+\]
+using $4T(T+M)\le\Delta$ \eqref{A:Delta}. Thus $e(G[Y])>0$, so $Y\ne\emptyset$,
+and $2e(G[Y])\ge(2k+1)n\ge(2k+1)|Y|$. Every degree in $G_1=G[Y]$ is at most
+$\Delta$.
+\end{proof}
+
+\begin{lemma}[Path separator]\label{lem:sep}
+Let $F$ be a connected graph on $m\ge1$ vertices. Then $F$ contains an induced
+path $P$ such that every component of $F-N[V(P)]$ has at most $m/2$ vertices.
+\end{lemma}
+
+\begin{proof}
+We build induced paths $P_i=(v_1,\dots,v_i)$. Let $v_1$ be any vertex and put
+$C_0=V(F)$. Suppose $P_i$ is an induced path, $i\ge1$. If every component of
+$F-N[V(P_i)]$ has at most $m/2$ vertices, stop. Otherwise let $C_i$ be the
+vertex set of a component of $F-N[V(P_i)]$ with more than $m/2$ vertices; it
+is unique, as two such components would have more than $m$ vertices in
+total. We maintain the following properties for $i\ge1$:
+\begin{enumerate}
+\item[(i)] $C_i\subsetneq C_{i-1}$;
+\item[(ii)] $C_{i-1}$ induces a connected subgraph and is disjoint from
+$N[V(P_{i-1})]$ (for $i=1$ read $N[V(P_0)]=\emptyset$).
+\end{enumerate}
+Property (ii) holds because $C_0=V(F)$ and $F$ is connected, and for $i\ge2$
+because $C_{i-1}$ is a component of $F-N[V(P_{i-1})]$. For (i): $C_i$ induces
+a connected subgraph of $F-N[V(P_i)]\subseteq F-N[V(P_{i-1})]$, so it lies in
+one component of $F-N[V(P_{i-1})]$ (of $F$ itself if $i=1$), which then has
+more than $m/2$ vertices and is therefore $C_{i-1}$; and $C_i\ne C_{i-1}$
+because $v_1\in C_0\setminus C_1$ when $i=1$, while for $i\ge2$ the vertex
+$v_i$ has a neighbour in $C_{i-1}$ by the choice made below, and that
+neighbour lies in $N[V(P_i)]$, hence not in $C_i$.
+
+\emph{Choice of $v_{i+1}$.} As $C_{i-1}$ induces a connected graph and
+$\emptyset\ne C_i\subsetneq C_{i-1}$, there is an edge $cw$ with $c\in C_i$
+and $w\in C_{i-1}\setminus C_i$. If $w\notin N[V(P_i)]$, then $w$ would belong
+to the component $C_i$ of $F-N[V(P_i)]$; so $w\in N[V(P_i)]$. By (ii),
+$w\notin N[V(P_{i-1})]$, hence $w\in N[v_i]$; and $w\ne v_i$, since otherwise
+$c\in N(v_i)$, contradicting $c\in C_i$. Put $v_{i+1}=w$. Then $v_{i+1}$ is
+adjacent to $v_i$ and is neither equal nor adjacent to any of
+$v_1,\dots,v_{i-1}$, so $P_{i+1}$ is an induced path; moreover $v_{i+1}$ is
+adjacent to $c\in C_i$, which is what was used in (i) at the next stage.
+
+By (i) the sets $C_1\supsetneq C_2\supsetneq\cdots$ strictly decrease, so the
+procedure stops, with a path $P$ as required.
+\end{proof}
+
+\begin{lemma}[Polynomial order]\label{lem:order}
+$G$ has a nonempty induced subgraph $J$ with $|V(J)|\le k^{24}$ and
+$\delta(J)\ge k$.
+\end{lemma}
+
+\begin{proof}
+For a nonempty graph $F$ write $\bar d(F)=2e(F)/|V(F)|$. Let $G_1$ be as in
+Lemma~\ref{lem:maxdeg}. Since $\sum_F\bigl(2e(F)-(2k+1)|V(F)|\bigr)\ge0$ over
+the components $F$ of $G_1$, some component $F_0$ has $\bar d(F_0)\ge2k+1$.
+Put $m_j=|V(F_j)|$. While $m_j>k^{24}$, apply Lemma~\ref{lem:sep} to $F_j$ and
+obtain an induced path $P$ of $F_j$. Since $F_j$ is an induced subgraph of
+$G$, $P$ is an induced path of $G$ and so has at most $T-1$ vertices. As
+$\Delta(F_j)\le\Delta$, the set $N[V(P)]$ has at most $T(\Delta+1)<m_j$
+vertices \eqref{A:sep}, and at most $C$ edges of $F_j$ meet it. Let
+$F_j'=F_j-N[V(P)]$; it is nonempty, every component has at most $m_j/2$
+vertices, and $e(F_j')\ge e(F_j)-C$. Let $F_{j+1}$ be a component of $F'_j$
+maximizing $\bar d$; then $m_{j+1}\le m_j/2$ and, provided
+$e(F_j)\ge C$,
+\begin{equation}\label{eq:drop}
+\bar d(F_{j+1})\ge \bar d(F'_j)=\frac{2e(F'_j)}{|V(F'_j)|}
+ \ge\frac{2(e(F_j)-C)}{m_j}=\bar d(F_j)-\frac{2C}{m_j}.
+\end{equation}
+We show by induction that $\bar d(F_j)>2k$ for every $j$ reached. Suppose
+$F_0,\dots,F_j$ have been constructed and $\bar d(F_t)>2k$ for $t<j$. For each
+$t<j$ we had $m_t>k^{24}$, so $e(F_t)>k\,m_t>k^{25}\ge C$ \eqref{A:sep} and
+\eqref{eq:drop} applies. Since $m_{t}\ge 2^{j-1-t}m_{j-1}>2^{j-1-t}k^{24}$,
+\[
+ \bar d(F_j)\ge \bar d(F_0)-\sum_{t<j}\frac{2C}{m_t}
+ > 2k+1-\frac{2C}{k^{24}}\sum_{r\ge0}2^{-r}= 2k+1-\frac{4C}{k^{24}}>2k
+\]
+by \eqref{A:sep}. The orders strictly decrease, so the iteration ends with a
+connected induced subgraph $F$ of $G$ with $|V(F)|\le k^{24}$ and
+$e(F)>k|V(F)|$.
+
+Finally delete, one at a time, vertices of degree less than $k$ in the
+current graph. Each deletion increases $e-k|V|$ by at least $1$. Since
+$e(F)-k|V(F)|>0$ and the empty graph has $e-k|V|=0$, the process stops at a
+nonempty induced subgraph $J$ with $\delta(J)\ge k$.
+\end{proof}
+
+%======================================================================
+\section{A random induced path}\label{sec:random}
+%======================================================================
+
+Let $J$ be given by Lemma~\ref{lem:order}, and put $n_J=|V(J)|\le k^{24}$. In
+this section all neighbourhoods are taken in $J$. Since $J$ is an induced
+subgraph of $G$, it is $C_4$-free, and every induced path in $J$ is an induced
+path in $G$. We shall construct an induced path of order greater than $T$ in
+$J$, which contradicts $p(G)<T$ and proves Theorem~\ref{thm:main}.
+
+\subsection{Fixed sets and matchings}
+For every vertex $u$ fix a set $S_u\subseteq N(u)$ with $|S_u|=k$ (possible as
+$\delta(J)\ge k$). For an ordered pair $(u,v)$ of distinct non-adjacent
+vertices let
+\[
+  F_{uv}=\bigl\{(y,z): y\in S_u\setminus N(v),\ z\in N(v)\setminus N(u),\ yz\in E(J)\bigr\}.
+\]
+(Equivalently: the edges from $S_u$ to $N(v)$, after discarding every edge
+with an end in $N(u)\cap N(v)$.)
+
+\begin{lemma}\label{lem:matching}
+Let $u,v$ be distinct and non-adjacent.
+\begin{enumerate}
+\item[(a)] The pairs in $F_{uv}$ are pairwise vertex-disjoint, and
+$|F_{uv}|\le k$. No pair of $F_{uv}$ contains $u$ or $v$.
+\item[(b)] For every vertex $x\ne u$, $|N(x)\cap S_u|\le1$; for every vertex
+$x\ne v$, $|N(x)\cap N(v)|\le1$. Consequently every vertex $x\notin\{u,v\}$
+satisfies: $N(x)$ meets at most two pairs of $F_{uv}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(b) is Fact~\ref{fact:c4}, together with the fact that each vertex lies in at
+most one pair, which we now show. If $(y,z),(y,z')\in F_{uv}$ with $z\ne z'$,
+then $z,z'$ are common neighbours of $y$ and $v$, where $y\ne v$ because
+$y\in N(u)\not\ni v$. If $(y,z),(y',z)\in F_{uv}$ with $y\ne y'$, then $y,y'$
+are common neighbours of $z$ and $u$, where $z\ne u$ because $z\in N(v)\not\ni
+u$. Both contradict Fact~\ref{fact:c4}. First coordinates lie outside $N(v)$
+and second coordinates inside $N(v)$, so no vertex is a first coordinate of
+one pair and a second coordinate of another. Hence the pairs are disjoint, and
+$|F_{uv}|\le|S_u|=k$. Finally $y\in N(u)$ and $z\in N(v)$ exclude $y=u$,
+$z=v$; $y=v$ and $z=u$ are excluded by $v\notin N(u)$, $u\notin N(v)$.
+\end{proof}
+
+\subsection{Parameters}
+Put
+\[
+  b=\lceil k^{1/3}\rceil,\quad B=\lceil T/b\rceil,\quad q=\frac{2b}{k},\quad
+  \rho_i=(1-q)^i\ (0\le i\le B),\quad h_i=0.85\,\rho_i k,
+\]
+\[
+  R=\frac{k^{7/8}}{20},\qquad E_0=100\,k^{1/16}.
+\]
+We shall use the following consequences of $k\ge2^{256}$, proved in
+Appendix~\ref{app:numerics}:
+\begin{equation}\label{eq:params}
+k^{1/3}\le b\le 2k^{1/3},\quad T\le Bb,\quad B\le k^{2/3}\log k,\quad
+q\le\tfrac1{100},\quad \rho_i\ge k^{-1/16},\quad b\le \frac{\rho_i k}{20}
+\end{equation}
+for all $0\le i\le B$.
+
+\subsection{The process}\label{subsec:process}
+A \emph{state} is a pair $(P,W)$, where $P=(p_0,\dots,p_t)$ is a sequence of
+vertices of $J$ and $W\subseteq V(J)$ is the set of \emph{available} vertices.
+The last vertex $p_t$ is the \emph{tip}; the vertices $p_0,\dots,p_{t-1}$ are
+\emph{processed}. A \emph{step} from $(P,W)$ with tip $x$ chooses a vertex $y$
+uniformly at random from $S_x\cap W$ and moves to the state
+$((p_0,\dots,p_t,y),\,W\setminus N(x))$; thus $x$ becomes processed, $y$ becomes
+the tip, and $N(x)$ (which contains $y$) becomes unavailable. Vertices may
+also be removed from $W$ by \emph{discards} (defined below); a discarded vertex
+is not processed.
+
+\begin{lemma}[Invariant]\label{lem:inv}
+Start from $((p_0),V(J)\setminus\{p_0\})$ and apply any sequence of steps and
+discards. Then at every time $P=(p_0,\dots,p_t)$ is an induced path in $J$ and
+$W\cap\bigl(\{p_0,\dots,p_t\}\cup N(p_0)\cup\dots\cup N(p_{t-1})\bigr)=\emptyset$.
+In particular available vertices are neither processed nor equal to the tip.
+\end{lemma}
+
+\begin{proof}
+True initially. If it holds before a step from tip $p_t$, the new vertex
+$y\in S_{p_t}\cap W$ is adjacent to $p_t$, distinct from $p_0,\dots,p_t$, and
+non-adjacent to $p_0,\dots,p_{t-1}$, so the new path is induced; the new
+available set $W\setminus N(p_t)$ avoids $N(p_t)\ni y$. Discards only shrink $W$.
+\end{proof}
+
+\emph{Statistics.} For a vertex $u$ and an available set $W$ put
+$A_u(W)=|S_u\cap W|$; for an ordered pair $(u,v)$ of distinct non-adjacent
+vertices put $D_{uv}(W)=|\{(y,z)\in F_{uv}: y,z\in W\}|$. The \emph{centres}
+of $A_u$ are $\{u\}$, those of $D_{uv}$ are $\{u,v\}$. A statistic is
+\emph{active} in a state if none of its centres is processed. Since the
+processed set only grows, a statistic that is inactive stays inactive. The
+number of statistics is at most $n_J+n_J(n_J-1)\le k^{48}$.
+
+For $0\le i\le B$ let $\Inv(i)$ be the following property of a state:
+\begin{equation}\label{eq:inv}
+ A_u(W)\ge 0.9\,\rho_i k\quad\text{and}\quad D_{uv}(W)\le 1.1\,\rho_i^2k
+ \qquad\text{for all active statistics.}
+\end{equation}
+
+\emph{A block.} Let $(P,W)$ be a state with tip $x_0$ and let $0\le i<B$;
+write $\rho=\rho_i$, $h=h_i$. A block consists of two phases.
+\begin{enumerate}
+\item[(1)] \emph{Path phase.} Perform $b$ steps. Write $x_1,\dots,x_b$ for the
+new tips and $W^{(0)}=W$, $W^{(j+1)}=W^{(j)}\setminus N(x_j)$ for
+$0\le j<b$, so that $x_{j+1}$ is uniform on $S_{x_j}\cap W^{(j)}$. (If some
+$S_{x_j}\cap W^{(j)}$ were empty, the block would \emph{abort}; we show below
+that this does not happen under $\Inv(i)$.) The vertices $x_0,\dots,x_{b-1}$
+become processed, and $x_b$ is the new tip. Note that the law of the path
+phase depends only on $(W,x_0)$.
+\item[(2)] \emph{Equalization phase.} Put $W'=W\setminus N(x_0)=W^{(1)}$. For
+$v\in W'$ let $a_v$ be the probability, computed for the path phase started
+from $(W,x_0)$, that $v\notin W^{(b)}$. If $a_v\le q$ for all $v\in W'$, then
+each $v\in W^{(b)}$ is discarded independently with probability
+\[
+ \theta_v=\frac{q-a_v}{1-a_v}\in[0,q];
+\]
+otherwise the block aborts. The new state is
+$((P,x_1,\dots,x_b),W_{\mathrm{new}})$, where $W_{\mathrm{new}}$ is $W^{(b)}$
+minus the discarded vertices.
+\end{enumerate}
+
+\emph{The experiment.} Fix any vertex $p_0$ and let
+$\sigma_0=((p_0),V(J)\setminus\{p_0\})$. For $i=0,1,\dots,B-1$ in turn: if
+$\sigma_i$ fails $\Inv(i)$, stop (\emph{failure at boundary $i$}); otherwise
+run a block with parameter $\rho_i$ from $\sigma_i$ and call the resulting
+state $\sigma_{i+1}$ (if the block aborts, stop). The states $\sigma_i$ are the
+\emph{block boundaries}. If the experiment does not stop, $\sigma_B$ has a path
+with $1+Bb$ vertices.
+
+\emph{Probability space and conditioning.} The experiment is a finite sequence
+of random choices, each made from a finite set with probabilities determined
+by the outcomes of the earlier choices (uniform choices of the next tip, and
+independent auxiliary coins for discards). It is therefore described by a
+finite probability space $\Omega$ whose elements are the complete records of
+choices. Let $\cF_i$ be the $\sigma$-algebra generated by all choices made
+before boundary $i$ (its atoms are the possible histories up to $\sigma_i$,
+including the information whether the experiment has stopped). Within the
+block starting at $\sigma_i$, let $\cH_j$ ($0\le j\le b$) be generated by
+$\cF_i$ and $x_1,\dots,x_j$, and let $\cP_i=\cH_b$ be generated by $\cF_i$ and
+the whole path phase. Since $\Omega$ is finite, a conditional probability or
+expectation given one of these $\sigma$-algebras is the elementary one on each
+atom of positive probability; all inequalities between such quantities below
+are meant atom by atom, on the atoms where the relevant block is run. Note that
+$W^{(j)}$ is $\cH_{j-1}$-measurable for $j\ge1$, that $a_v$ and $\theta_v$ are
+$\cF_i$-measurable, and that given $\cP_i$ the discards are independent with
+probabilities $\theta_v$.
+
+\subsection{One block}\label{subsec:block}
+Throughout this subsection fix $0\le i<B$, condition on an atom of $\cF_i$ on
+which $\sigma_i$ is defined and satisfies $\Inv(i)$, and let $x_0$ be its tip;
+write $\rho=\rho_i$, $h=h_i$.
+
+\begin{lemma}[Enough choices]\label{lem:choices}
+For every $0\le j\le b-1$, $|S_{x_j}\cap W^{(j)}|\ge h$. Hence the path phase
+does not abort, and for every vertex $w$ and $1\le j\le b$,
+\begin{equation}\label{eq:onestep}
+\Prob(x_j=w\mid\cH_{j-1})\le\frac1h,\qquad
+\Prob(x_j=w\mid\cH_{j-2})\le\frac1{h^2}\quad(j\ge2).
+\end{equation}
+Moreover, for $1\le j\le b-1$ and every vertex $w$,
+$\Prob(w\in W^{(j)}\cap N(x_j)\mid \cH_{j-1})\le 1/h$.
+\end{lemma}
+
+\begin{proof}
+The vertex $x_j$ is either $x_0$, the tip of $\sigma_i$, or (for $j\ge1$) an
+element of $W^{(j-1)}\subseteq W$; in both cases it is not processed at
+$\sigma_i$ (Lemma~\ref{lem:inv}), so $A_{x_j}$ is active at $\sigma_i$ and
+$A_{x_j}(W)\ge0.9\rho k$ by $\Inv(i)$. For $t<j$ we have $x_t\ne x_j$, so
+$|N(x_t)\cap S_{x_j}|\le1$ (Lemma~\ref{lem:matching}(b)). Thus
+$|S_{x_j}\cap W^{(j)}|\ge 0.9\rho k-j\ge0.9\rho k-b\ge0.85\rho k$ by
+\eqref{eq:params}.
+
+The first bound in \eqref{eq:onestep} follows since $x_j$ is uniform on a set
+of size at least $h$. For the second, condition on $\cH_{j-2}$. If
+$w=x_{j-2}$, then $x_j\ne w$ (Lemma~\ref{lem:inv}). Otherwise $x_j=w$
+requires $x_{j-1}\in N(x_{j-2})\cap N(w)$, a set of size at most $1$; so the
+probability is at most $(1/h)\cdot(1/h)$.
+
+For the last statement, on the $\cH_{j-1}$-event $w\in W^{(j)}$ we have
+$w\ne x_{j-1}$ (Lemma~\ref{lem:inv}), and $w\in N(x_j)$ requires
+$x_j\in S_{x_{j-1}}\cap N(w)$, a set of size at most $1$.
+\end{proof}
+
+For $v\in W'$ and $1\le j\le b-1$ we say that $v$ is \emph{hit at $j$} if
+$v\in W^{(j)}\setminus W^{(j+1)}$, that is, $v\in W^{(j)}\cap N(x_j)$. A vertex
+$v\in W'$ fails to lie in $W^{(b)}$ if and only if it is hit at exactly one
+$j\in\{1,\dots,b-1\}$; thus $a_v=\sum_{j=1}^{b-1}\Prob(v\text{ hit at }j\mid\cF_i)$.
+
+\begin{lemma}\label{lem:av}
+For every $v\in W'$,
+\begin{equation}\label{eq:av}
+ a_v\le \frac1h+(b-2)\frac{1.1\rho^2k}{h^2}\le q.
+\end{equation}
+Consequently the block does not abort, and every $v\in W'$ satisfies
+$\Prob(v\notin W_{\mathrm{new}}\mid\cF_i)=q$.
+\end{lemma}
+
+\begin{proof}
+By the last part of Lemma~\ref{lem:choices}, $v$ is hit at $1$ with
+probability at most $1/h$.
+
+Let $2\le j\le b-1$ and put $u=x_{j-2}$. We bound the probability that $v$ is
+hit at $j$ given $\cH_{j-2}$. If $v\notin W^{(j-2)}$ or $v\in N(u)$, then
+$v\notin W^{(j-1)}$ and $v$ is not hit at $j$. (For $j=2$ this case does not
+occur, as $v\in W'=W\setminus N(x_0)$.) Otherwise $v\ne u$ (Lemma~\ref{lem:inv}) and $u,v$ are
+non-adjacent, so $F_{uv}$ is defined. Suppose $v$ is hit at $j$. Then
+$x_{j-1}\in S_u$; $x_{j-1}\notin N(v)$, for otherwise $v$ would have been hit
+at $j-1\ge1$ and would not lie in $W^{(j)}$; $x_j\in N(v)$; and
+$x_j\in W^{(j-1)}=W^{(j-2)}\setminus N(u)$, so $x_j\notin N(u)$. Hence
+$(x_{j-1},x_j)\in F_{uv}$, and both $x_{j-1},x_j$ lie in $W^{(j-2)}$. The set of
+such pairs is $\cH_{j-2}$-measurable and has at most $D_{uv}(W^{(j-2)})\le
+D_{uv}(W)$ elements, as $W^{(j-2)}\subseteq W$. The statistic $D_{uv}$ is
+active at $\sigma_i$: $u=x_{j-2}$ is the tip or a vertex of $W$, and $v\in W$,
+so neither is processed at $\sigma_i$. Thus $D_{uv}(W)\le1.1\rho^2k$ by
+$\Inv(i)$. Each particular pair $(y,z)$ is realised as $(x_{j-1},x_j)$ with
+probability at most $h^{-2}$ given $\cH_{j-2}$, by Lemma~\ref{lem:choices}.
+Hence $\Prob(v\text{ hit at }j\mid\cH_{j-2})\le1.1\rho^2k/h^2$; average over
+$\cH_{j-2}$ and sum over $j$ to get the first inequality in \eqref{eq:av}. The
+second inequality is \eqref{A:av}.
+
+Given $a_v\le q$, the discard probabilities are well defined, and
+$\Prob(v\notin W_{\mathrm{new}}\mid\cF_i)=a_v+(1-a_v)\theta_v=q$.
+\end{proof}
+
+\begin{remark}
+The proof shows that in a hit at $j\ge2$ the step edge $(x_{j-1},x_j)$
+automatically avoids $N(u)\cap N(v)$. This is why discarding the (at most two)
+edges of $S_u\times N(v)$ meeting $N(u)\cap N(v)$ in the definition of
+$F_{uv}$ costs nothing, while it makes $F_{uv}$ a matching.
+\end{remark}
+
+\begin{lemma}[Joint removals]\label{lem:joint}
+For distinct $v,w\in W'$ (adjacent or not),
+\begin{equation}\label{eq:joint}
+ \Prob(v,w\notin W_{\mathrm{new}}\mid\cF_i)\le
+ \eta:=\frac1h+\frac b{h^2}+\frac{b^2}{h^2}+3q^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $y\in W'$ let $Q_y$ be the event that $y$ is hit at some $j\le b-1$ (so
+$\Prob(Q_y\mid\cF_i)=a_y$), and let $X_y$ be the event that $y\in W^{(b)}$ and
+$y$ is discarded. Then $\{y\notin W_{\mathrm{new}}\}=Q_y\cup X_y$ and
+\[
+\Prob\bigl((Q_v\cup X_v)\cap(Q_w\cup X_w)\bigr)\le
+\Prob(Q_v\cap Q_w)+\Prob(Q_v\cap X_w)+\Prob(X_v\cap Q_w)+\Prob(X_v\cap X_w),
+\]
+all conditional on $\cF_i$. Given $\cP_i$, the discards are independent with
+probabilities $\theta\le q$; hence $\Prob(Q_v\cap X_w)\le q\,a_v\le q^2$,
+similarly $\Prob(X_v\cap Q_w)\le q^2$, and $\Prob(X_v\cap X_w)\le q^2$.
+
+For $Q_v\cap Q_w$, consider first the case that both are hit at the same $j$.
+Then $x_j$ is a common neighbour of $v$ and $w$; by Fact~\ref{fact:c4} there
+is at most one such vertex $c$. By \eqref{eq:onestep}, $\Prob(x_1=c)\le1/h$
+and $\Prob(x_j=c)\le1/h^2$ for $2\le j\le b-1$; this case contributes at most
+$1/h+b/h^2$. Next, for $j\ne j'$ in $\{1,\dots,b-1\}$, the probability that
+$v$ is hit at $j$ and $w$ at $j'$ is at most $1/h^2$: if, say, $j<j'$, then
+$\Prob(v\text{ hit at }j)\le1/h$ and, conditionally on $\cH_{j'-1}$ (which
+determines whether $v$ was hit at $j$), $\Prob(w\in W^{(j')}\cap N(x_{j'})\mid
+\cH_{j'-1})\le1/h$, both by Lemma~\ref{lem:choices}; the case $j>j'$ is
+symmetric. There are $(b-1)(b-2)\le b^2$ ordered pairs $(j,j')$, so this case
+contributes at most $b^2/h^2$.
+\end{proof}
+
+\emph{Signed statistics and frozen values.} For a statistic we use the signed
+value $Z=-A_u$ or $Z=D_{uv}$ and put, respectively,
+\[
+ \lambda_0=1-q,\ \mu_i=-\rho_i k\qquad\text{or}\qquad
+ \lambda_0=(1-q)^2,\ \mu_i=\rho_i^2k,
+\]
+so that $\mu_{i+1}=\lambda_0\mu_i$ in both cases. Let $Z$ be a statistic
+active at $\sigma_i$ whose centres do not include the tip $x_0$ of $\sigma_i$.
+Write $Z_i=Z(W)$ for its value at $\sigma_i$. Define
+\[
+ Z^*=\begin{cases} Z(W_{\mathrm{new}}) & \text{if no centre of } Z \text{ is among } x_1,\dots,x_{b-1},\\
+ Z_i & \text{otherwise (the statistic is \emph{frozen}).}\end{cases}
+\]
+Whether $Z$ is frozen is $\cP_i$-measurable. If $Z$ is not frozen it is still
+active at $\sigma_{i+1}$ and $Z^*$ is its value there; if $Z$ is frozen it is
+inactive at $\sigma_{i+1}$.
+
+\begin{lemma}[Drift]\label{lem:drift}
+For $Z$ as above,
+\begin{equation}\label{eq:drift}
+ \Ex[Z^*\mid\cF_i]\le\lambda_0 Z_i+E_0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{The case $Z=-A_u$.} As $x_0\ne u$, at most one element of $S_u\cap W$
+lies in $N(x_0)$, so $|S_u\cap W'|\ge A_u(W)-1$. If $Z$ is not frozen, then
+$A_u(W_{\mathrm{new}})=\sum_{y\in S_u\cap W'}\ind[y\in W_{\mathrm{new}}]$
+(recall $W_{\mathrm{new}}\subseteq W'$); if it is frozen, $A_u(W)\ge|S_u\cap
+W'|$ is at least the same sum. Taking expectations and using
+Lemma~\ref{lem:av},
+$\Ex[-Z^*\mid\cF_i]\ge(1-q)|S_u\cap W'|\ge(1-q)A_u(W)-1$, that is,
+$\Ex[Z^*\mid\cF_i]\le\lambda_0Z_i+1\le\lambda_0Z_i+E_0$.
+
+\emph{The case $Z=D_{uv}$.} Let $\Phi$ be the set of pairs $(y,z)\in F_{uv}$
+with $y,z\in W'$; then $|\Phi|\le D_{uv}(W)$. If $Z$ is not frozen,
+$Z^*=\sum_{(y,z)\in\Phi}\ind[y,z\in W_{\mathrm{new}}]$; if it is frozen,
+$Z^*=D_{uv}(W)\le k$ (Lemma~\ref{lem:matching}(a)). Hence
+\[
+ Z^*\le\sum_{(y,z)\in\Phi}\ind[y,z\in W_{\mathrm{new}}]+k\,\ind[Z\text{ frozen}].
+\]
+For $(y,z)\in\Phi$, inclusion--exclusion and Lemmas~\ref{lem:av}
+and~\ref{lem:joint} give $\Prob(y,z\in W_{\mathrm{new}}\mid\cF_i)=1-2q+
+\Prob(y,z\notin W_{\mathrm{new}}\mid\cF_i)\le1-2q+\eta$. A centre is among
+$x_1,\dots,x_{b-1}$ with probability at most $2(1/h+b/h^2)$ by
+\eqref{eq:onestep} (two centres; $\Prob(x_1=c)\le 1/h$ and
+$\Prob(x_j=c)\le 1/h^2$ for $j\ge2$). Since $1-2q+\eta=(1-q)^2+(\eta-q^2)$
+and $\eta\ge q^2$,
+\[
+ \Ex[Z^*\mid\cF_i]\le(1-2q+\eta)D_{uv}(W)+2k\Bigl(\frac1h+\frac b{h^2}\Bigr)
+ \le\lambda_0Z_i+k\Bigl(\eta+\frac2h+\frac{2b}{h^2}\Bigr)\le\lambda_0Z_i+E_0,
+\]
+the last step by \eqref{A:E0}.
+\end{proof}
+
+We use two elementary inequalities.
+\begin{itemize}
+\item[(E1)] If $|x|\le1$ then $e^x\le1+x+x^2$, since
+$\sum_{m\ge2}x^m/m!\le x^2(e-2)$. Hence if $\Ex U=0$ and $|sU|\le1$ almost
+surely, then $\Ex e^{sU}\le1+s^2\Ex U^2\le e^{s^2\Ex U^2}$.
+\item[(E2)] (Hoeffding's lemma.) If $a\le U\le a+w$ almost surely on a finite
+probability space, then $\Ex e^{s(U-\Ex U)}\le e^{s^2w^2/8}$ for all real $s$.
+Indeed $f(s)=\log\Ex e^{sU}$ satisfies $f(0)=0$, $f'(0)=\Ex U$, and $f''(s)$
+is the variance of $U$ under the probability measure proportional to
+$e^{sU}\,d\Prob$, which is at most $\Ex_s(U-a-w/2)^2\le w^2/4$; Taylor's
+theorem gives $f(s)\le s\Ex U+s^2w^2/8$.
+\end{itemize}
+
+\begin{lemma}[Fluctuations]\label{lem:mgf}
+For $Z$ as above and every real $s$ with $0\le s\le 1/(2b)$,
+\begin{equation}\label{eq:mgf}
+ \Ex\bigl[e^{s(Z^*-\Ex[Z^*\mid\cF_i])}\bigm|\cF_i\bigr]\le e^{16s^2b^2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $\bar Z=\Ex[Z^*\mid\cP_i]$. By the tower property
+$\Ex[\bar Z\mid\cF_i]=\Ex[Z^*\mid\cF_i]$, and
+\[
+\Ex\bigl[e^{s(Z^*-\Ex[Z^*\mid\cF_i])}\bigm|\cF_i\bigr]
+=\Ex\Bigl[e^{s(\bar Z-\Ex[\bar Z\mid\cF_i])}\;
+\Ex\bigl[e^{s(Z^*-\bar Z)}\bigm|\cP_i\bigr]\Bigm|\cF_i\Bigr].
+\]
+
+\emph{Inner factor (discards).} Condition on an atom of $\cP_i$. If $Z$ is
+frozen, $Z^*=\bar Z$ and the inner factor is $1$. Otherwise $Z^*$ is, up to
+sign, a sum of indicators of survival of independent items: for $-A_u$ the
+items are the vertices $y\in S_u\cap W^{(b)}$, each removed with probability
+$\theta_y\le q$; for $D_{uv}$ they are the pairs $(y,z)\in F_{uv}$ with
+$y,z\in W^{(b)}$, which are vertex-disjoint (Lemma~\ref{lem:matching}(a)), so
+their survivals are independent, each pair being removed with probability at
+most $\theta_y+\theta_z\le2q$. There are at most $k$ items, each centred
+indicator $U$ satisfies $|sU|\le s\le1$ and $\Ex U^2\le2q$. By (E1) and
+independence the inner factor is at most $e^{s^2\cdot k\cdot 2q}=e^{4bs^2}$.
+
+\emph{Outer factor (path phase).} We claim that, given $\cF_i$, $\bar Z$ lies
+in an interval of length $6b$ that does not depend on the path phase. If $Z$
+is frozen, $\bar Z=Z_i$. If $Z$ is not frozen, then no centre is among
+$x_0,\dots,x_{b-1}$, and by Lemma~\ref{lem:matching}(b) each set $N(x_j)$,
+$0\le j\le b-1$, contains at most one vertex of $S_u$ and meets at most two
+pairs of $F_{uv}$. For $Z=-A_u$: $|S_u\cap W^{(b)}|\ge A_u(W)-b$ and
+$\bar Z=-\sum_{y\in S_u\cap W^{(b)}}(1-\theta_y)$, so
+$Z_i\le\bar Z\le Z_i+b+kq=Z_i+3b$. For $Z=D_{uv}$: at least $D_{uv}(W)-2b$ pairs
+have both ends in $W^{(b)}$, and $\bar Z=\sum(1-\theta_y)(1-\theta_z)$ over
+those pairs, so $Z_i-2b-2qk=Z_i-6b\le\bar Z\le Z_i$. In both cases (including
+the frozen case) $\bar Z$ lies in an interval of length $6b$ determined by
+$Z_i$, so by (E2) the outer expectation is at most
+$e^{s^2(6b)^2/8}=e^{4.5\,b^2s^2}$.
+
+Combining, the left side of \eqref{eq:mgf} is at most
+$e^{(4b+4.5b^2)s^2}\le e^{16b^2s^2}$ \eqref{A:mgf}.
+\end{proof}
+
+\subsection{Survival of all blocks}\label{subsec:survival}
+Fix a statistic, with signed value $Z$, $\lambda_0$ and $\mu_i$ as above. On
+the event that $\sigma_i$ is defined, write $Z_i$ for its value at $\sigma_i$
+and $Y_i=Z_i-\mu_i$. Let $\cE_i$ be the event that $\sigma_0,\dots,\sigma_{i-1}$
+are defined and satisfy $\Inv(0),\dots,\Inv(i-1)$ respectively, that
+$\sigma_i$ is defined, and that the statistic is active at $\sigma_i$. Each
+$\cE_i$ is $\cF_i$-measurable.
+
+\begin{lemma}\label{lem:supermart}
+For all $0\le i\le B$ and all $0\le s\le1/(2b)$,
+\[
+\Ex\bigl[\ind_{\cE_i}e^{sY_i}\bigr]\le\exp\bigl((i+1)sE_0+16\,i\,s^2b^2\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Induction on $i$, for all admissible $s$ simultaneously.
+
+\emph{Base case $i=0$.} Every statistic is active at $\sigma_0$. If $Z=-A_u$,
+then $A_u(V(J)\setminus\{p_0\})\in\{k-1,k\}$, so $Y_0=-A_u+k\in\{0,1\}$ (the
+value $1$ occurs when $p_0\in S_u$). If $Z=D_{uv}$ then $Y_0\le|F_{uv}|-k\le0$.
+In both cases $Y_0\le1\le E_0$, and $\Ex[e^{sY_0}]\le e^{sE_0}$.
+
+\emph{Induction step.} Let $\cG_i$ be the event that $\sigma_i$ is defined and
+satisfies $\Inv(i)$, and $\cN_i$ the event that the tip of $\sigma_i$ is not a
+centre of the statistic; both are $\cF_i$-measurable. On $\cE_{i+1}$ the
+statistic is active at $\sigma_{i+1}$, hence was active at $\sigma_i$, the
+block from $\sigma_i$ was run, and the tip of $\sigma_i$ (which is processed at
+$\sigma_{i+1}$) is not a centre; that is,
+$\cE_{i+1}\subseteq\cE_i\cap\cG_i\cap\cN_i$. Moreover, on $\cE_{i+1}$ the
+statistic is not frozen in block $i$, so $Z_{i+1}=Z^*$. Therefore
+\[
+ \ind_{\cE_{i+1}}e^{sY_{i+1}}\le\ind_{\cE_i\cap\cG_i\cap\cN_i}\,e^{s(Z^*-\mu_{i+1})},
+\]
+where the right side is read as $0$ outside $\cE_i\cap\cG_i\cap\cN_i$ (on which
+$Z^*$ is defined).
+On every atom of $\cF_i$ contained in $\cE_i\cap\cG_i\cap\cN_i$, the
+hypotheses of Section~\ref{subsec:block} hold, and Lemmas~\ref{lem:drift}
+and~\ref{lem:mgf} give
+\[
+\begin{aligned}
+\Ex\bigl[e^{s(Z^*-\mu_{i+1})}\bigm|\cF_i\bigr]
+&=e^{s(\Ex[Z^*\mid\cF_i]-\mu_{i+1})}\,
+\Ex\bigl[e^{s(Z^*-\Ex[Z^*\mid\cF_i])}\bigm|\cF_i\bigr]\\
+&\le e^{s(\lambda_0Z_i+E_0-\lambda_0\mu_i)+16s^2b^2}
+=e^{s\lambda_0Y_i+sE_0+16s^2b^2},
+\end{aligned}
+\]
+where we used $s\ge0$ and $\mu_{i+1}=\lambda_0\mu_i$. Taking expectations and
+dropping $\ind_{\cG_i\cap\cN_i}\le1$,
+\[
+\Ex\bigl[\ind_{\cE_{i+1}}e^{sY_{i+1}}\bigr]\le e^{sE_0+16s^2b^2}\,
+\Ex\bigl[\ind_{\cE_i}e^{(s\lambda_0)Y_i}\bigr].
+\]
+Since $0\le s\lambda_0\le s\le1/(2b)$, the induction hypothesis with
+$s\lambda_0$ in place of $s$ bounds the last expectation by
+$\exp((i+1)s\lambda_0E_0+16i\lambda_0^2s^2b^2)\le\exp((i+1)sE_0+16is^2b^2)$,
+as $0<\lambda_0\le1$. This gives the bound for $i+1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+$\Inv(0)$ holds at $\sigma_0$: $A_u\ge k-1\ge0.9k$ and $D_{uv}\le|F_{uv}|\le
+k\le1.1k$. Suppose the experiment stops. By Lemmas~\ref{lem:choices}
+and~\ref{lem:av}, a block started from a state satisfying its invariant never
+aborts, so the experiment stops by a failure at some boundary $i$ with
+$1\le i\le B-1$. Then $\sigma_0,\dots,\sigma_{i-1}$ satisfy their invariants
+and some statistic active at $\sigma_i$ violates \eqref{eq:inv}. If it is
+$A_u$, then $Y_i=-A_u(W)+\rho_ik>0.1\rho_ik$; if it is $D_{uv}$, then
+$Y_i>0.1\rho_i^2k$. In both cases $Y_i>0.1\rho_i^2k\ge2R$ by
+\eqref{eq:params} and \eqref{A:2R}. So the failure event is contained in the
+union, over the at most $k^{48}$ statistics and over $1\le i\le B-1$, of the
+events $\cE_i\cap\{Y_i>2R\}$. By Markov's inequality and
+Lemma~\ref{lem:supermart}, for $0\le s\le 1/(2b)$ and $i\le B-1$,
+\[
+\Prob(\cE_i\cap\{Y_i>2R\})\le e^{-2sR}\,\Ex\bigl[\ind_{\cE_i}e^{sY_i}\bigr]
+\le\exp\bigl(-2sR+BsE_0+16Bs^2b^2\bigr)\le\exp\bigl(-sR+16Bb^2s^2\bigr),
+\]
+using $BE_0\le R$ \eqref{A:BE}. Take $s=R/(32Bb^2)$, which satisfies
+$2bs\le1$ \eqref{A:s}; the bound becomes
+\[
+\exp\Bigl(-\frac{R^2}{64Bb^2}\Bigr)\le
+\exp\Bigl(-\frac{k^{5/12}}{102400\log k}\Bigr)<k^{-52}
+\]
+by \eqref{A:tail}. Since $B\le k^2$ \eqref{A:B}, the probability that the
+experiment stops is less than $k^{48}\cdot k^2\cdot k^{-52}<1$. Hence with
+positive probability all $B$ blocks are completed, and by
+Lemma~\ref{lem:inv} the path of $\sigma_B$ is an induced path of $J$ with
+$1+Bb\ge T+1$ vertices. It is an induced path of $G$, contradicting
+$p(G)<T$.
+\end{proof}
+
+%======================================================================
+\section{Corollaries}\label{sec:cor}
+%======================================================================
+
+\begin{proof}[Proof of Corollary~\ref{cor:dlogd}]
+Let $d\ge2^{258}$ be real and $G$ a $C_4$-free graph of average degree at
+least $d$. Put $k=\lfloor(d-4)/2\rfloor$. Then $k$ is an integer,
+$k\ge(d-6)/2\ge2^{256}$ and $2k+4\le d$, so Theorem~\ref{thm:main} gives
+$p(G)\ge\lfloor k\log k/40\rfloor\ge d\log d/100$ by \eqref{A:cor}.
+\end{proof}
+
+\begin{corollary}\label{cor:chi}
+Let $G$ be a $C_4$-free graph of chromatic number $\chi$.
+\begin{enumerate}
+\item[(a)] If $\chi\ge2^{258}+1$, then $p(G)\ge(\chi-1)\log(\chi-1)/100$.
+\item[(b)] With $c_0=1/\bigl((2^{258}+1)\log(2^{258}+1)\bigr)$, if $\chi\ge2$
+then $G$ contains an induced path of length at least $c_0\,\chi\log\chi$.
+\end{enumerate}
+In particular, Conjecture~\ref{conj:acp} holds for all graphs of girth at
+least $5$.
+\end{corollary}
+
+\begin{proof}
+Let $H$ be an induced subgraph of $G$ with $\chi(H)=\chi$ and $|V(H)|$
+minimal. If some $v$ had $\deg_H(v)\le\chi-2$, a proper colouring of $H-v$
+with $\chi-1$ colours (which exists by minimality) would extend to $v$; hence
+$\delta(H)\ge\chi-1$, and the average degree of $H$ is at least $\chi-1$.
+Since $H$ is an induced subgraph of the $C_4$-free graph $G$, (a) follows from
+Corollary~\ref{cor:dlogd} applied to $H$ with $d=\chi-1$, and $p(G)\ge p(H)$.
+For (b): if $\chi\ge 2^{258}+1$, (a) gives an induced path of length at least
+$(\chi-1)\log(\chi-1)/100-1\ge\chi\log\chi/200\ge c_0\chi\log\chi$
+\eqref{A:chi}; if $2\le\chi\le2^{258}$, $G$ has an edge, which is an induced
+path of length $1> c_0\chi\log\chi$. A graph of girth at least $5$ is
+triangle-free and $C_4$-free, so (b) gives Conjecture~\ref{conj:acp} for such
+graphs (for $\chi\le1$ the statement is trivial for nonempty graphs).
+\end{proof}
+
+For a vertex $v$ let $\alpha_v=\alpha(G[N(v)])$, and let
+$l(G)=\frac1{|V(G)|}\sum_v\alpha_v$ and $l_{\min}(G)=\min_v\alpha_v$. Since
+$\alpha_v\le\deg(v)$, the average degree of $G$ is at least
+$l(G)\ge l_{\min}(G)$. (In a $C_4$-free graph $N(v)$ induces a matching plus
+isolated vertices, by Fact~\ref{fact:c4}, so also $\alpha_v\ge\deg(v)/2$.)
+Corollary~\ref{cor:dlogd} therefore gives:
+
+\begin{corollary}\label{cor:loc}
+Every $C_4$-free graph $G$ with $l(G)\ge2^{258}$, and in particular every
+$C_4$-free graph with $l_{\min}(G)\ge2^{258}$, contains an induced path of
+order at least $l(G)\log l(G)/100$.
+\end{corollary}
+
+We now turn to Conjecture~133 of \emph{Written on the Wall II}. Recall that
+$\pathop(G)=p(G)$ is the maximum order of an induced path and $\rad(G)$ the
+radius.
+
+\begin{theorem}[Erd\H{o}s, Saks and S\'os {\cite[Theorem~2.2]{ESS}}]\label{thm:ess}
+Every connected graph $G$ satisfies $p(G)\ge2\rad(G)-1$.
+\end{theorem}
+
+\begin{corollary}\label{cor:wow}
+Let $G$ be a connected $C_4$-free graph with $l(G)\ge2^{257}+4$. Then
+$\pathop(G)>\rad(G)+l(G)$. In particular, Conjecture~133 of
+\emph{Written on the Wall II} holds for all connected $C_4$-free graphs with
+$l(G)\ge 2^{257}+4$.
+\end{corollary}
+
+\begin{proof}
+Write $l=l(G)$, $p=p(G)$, $r=\rad(G)$, and put $k=\lfloor(l-4)/2\rfloor$.
+Then $k\ge2^{256}$ is an integer, $2k+4\le l$, and $l<2k+6$. The average degree
+of $G$ is at least $l\ge 2k+4$, so by Theorem~\ref{thm:main} and \eqref{A:T},
+$p\ge\lfloor k\log k/40\rfloor\ge4k+13$. By Theorem~\ref{thm:ess},
+$r\le(p+1)/2$, hence
+\[
+ p-r\ge\frac{p-1}2\ge 2k+6>l .\qedhere
+\]
+\end{proof}
+
+%======================================================================
+\section{A linear bound for all degrees}\label{sec:linear}
+%======================================================================
+
+Theorem~\ref{thm:main} needs an astronomically large degree. In this section
+we prove, by an elementary deterministic argument, a bound of order $d$ that
+holds for every $d\ge3$ and is phrased in terms of the average local
+independence number $l(G)$ of Section~\ref{sec:intro}. Recall that in a
+$C_4$-free graph $l(G)$ is at most the average degree, with equality when $G$
+has no triangles. Logarithms are natural.
+
+\begin{theorem}\label{thm:linear}
+Let $d\ge3$ be an integer and let $G$ be a $C_4$-free graph with $l(G)>d$. Then
+\[
+  p(G)\;>\;d-2-\tfrac14\log d .
+\]
+In particular every graph of girth at least $5$ and average degree greater
+than $d$ contains an induced path of order greater than $d-2-\frac14\log d$.
+\end{theorem}
+
+For comparison, Aravind et al.\ \cite[Lemma~16]{ACP} obtain an induced path of
+order $d+2$ in graphs of girth at least $5$ and \emph{minimum} degree $d$;
+passing from average to minimum degree in the usual way loses a factor of $2$,
+which Theorem~\ref{thm:linear} avoids. Applying the theorem with
+$d=\lceil l(G)\rceil-1$ gives $p(G)>l(G)-3-\frac14\log l(G)$ for every
+$C_4$-free graph with $l(G)>3$.
+
+Throughout this section $G$ is a fixed $C_4$-free graph. For $X\subseteq V(G)$
+and $v\in X$ put $N_X(v)=N(v)\cap X$, $\deg_X(v)=|N_X(v)|$,
+$l_X(v)=\alpha(G[N_X(v)])$ and $S(X)=\sum_{v\in X}l_X(v)$, so that
+$l(G)=S(V(G))/|V(G)|$.
+
+\begin{lemma}\label{lem:Sfacts}
+Let $X\subseteq V(G)$.
+\begin{enumerate}
+\item[\textup{(i)}] If $u,v\in X$ are adjacent then
+$l_{X\setminus\{u\}}(v)\ge l_X(v)-1$, and $l_X(v)\le\deg_X(v)$.
+\item[\textup{(ii)}] $S$ is additive over the components of $G[X]$.
+\item[\textup{(iii)}] $\sum_{v\in X}\bigl(S(X)-S(X\setminus\{v\})\bigr)\le 2S(X)$.
+\item[\textup{(iv)}] If $G[X]$ has average degree $a$, then $|X|-1\ge a(a-1)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) and (ii) are immediate. For (iii), fix $v\in X$. By Fact~\ref{fact:c4} the
+graph $G[N_X(v)]$ has maximum degree at most $1$; let it have $t$ edges and
+$e_0$ isolated vertices, so $l_X(v)=t+e_0$. Deleting $v$ removes the term
+$l_X(v)$ and can lower $l_X(u)$ only for $u\in N_X(v)$, by at most $1$. If
+$uw$ is an edge of $G[N_X(v)]$, then $v$ and $w$ are adjacent vertices of
+$N_X(u)$, so a maximum independent set of $G[N_X(u)]$ may be chosen to avoid
+$v$, and $l_X(u)$ does not drop. Hence
+$S(X)-S(X\setminus\{v\})\le l_X(v)+e_0\le 2l_X(v)$; now sum over $v$. For
+(iv), any two vertices have at most one common neighbour, so
+$\sum_{v\in X}\binom{\deg_X(v)}2\le\binom{|X|}2$, and the left side is at
+least $|X|\binom a2$ by convexity.
+\end{proof}
+
+\begin{definition}
+Let $P$ be an induced path of $G$ with last vertex $x$. A \emph{state} for $P$
+is a pair $(Q,F)$ where
+\begin{enumerate}
+\item[\textup{(a)}] $Q\subseteq V(G)$ is nonempty, $G[Q]$ is connected, and no
+vertex of $Q$ lies on $P$ or is adjacent to a vertex of $P$;
+\item[\textup{(b)}] $F$ is a nonempty set of neighbours of $x$ outside $P$,
+each of which is adjacent to no vertex of $P$ other than $x$ and has a
+neighbour in $Q$.
+\end{enumerate}
+Let $m(Q,F)$ be the number of vertices of $Q$ that have a neighbour in $F$.
+For a real number $\theta$, the state has \emph{level} $\theta$ if
+\[
+  \Psi_\theta(Q,F)\;:=\;S(Q)-\theta|Q|+m(Q,F)\;>\;0 .
+\]
+\end{definition}
+
+If $(Q,F)$ is a state for $P$ and $y\in F$, then $Py$ is an induced path. Since
+no vertex of $Q$ is adjacent to $x$, Fact~\ref{fact:c4} shows that every vertex
+of $Q$ has at most one neighbour in $N(x)\supseteq F$.
+
+\begin{lemma}[Start]\label{lem:start}
+Let $d\ge3$ be an integer and suppose $l(G)>d$. Then there are a vertex $x_0$
+and a state of level $\theta_1:=d-1-\frac1{d-1}$ for the one-vertex path
+$(x_0)$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:Sfacts}(ii) some component of $G$ has vertex set $K$ with
+$S(K)>d|K|$. Put $n_0=|K|$. The average degree of $G[K]$ is at least
+$S(K)/n_0>d$, so $n_0-1>d(d-1)$ by Lemma~\ref{lem:Sfacts}(iv). By
+Lemma~\ref{lem:Sfacts}(iii) there is $x_0\in K$ with
+$S(K)-S(K\setminus\{x_0\})\le2S(K)/n_0$. Let $C=K\setminus\{x_0\}$ and
+$a_0=d-\frac1{d-1}$. Then
+\[
+  S(C)\ge S(K)\Bigl(1-\frac2{n_0}\Bigr)>d(n_0-2)\ge a_0(n_0-1),
+\]
+the last step because $d(n_0-2)-a_0(n_0-1)=\frac{n_0-1}{d-1}-d\ge0$.
+
+Let $F_0=N(x_0)$, $f=|F_0|$, $C'=C\setminus F_0$, and let $m$ be the number of
+vertices of $C'$ with a neighbour in $F_0$; each of them has exactly one such
+neighbour, so there are exactly $m$ edges between $F_0$ and $C'$. Each
+$v\in F_0$ has at most one neighbour in $F_0$, hence by
+Lemma~\ref{lem:Sfacts}(i) $\sum_{v\in F_0}l_C(v)\le f+m$. Deleting $F_0$ from
+$C$ lowers $l$ by at most one at each of $m$ vertices of $C'$ and not at all
+at the others, so
+\[
+  S(C')+m\;\ge\;S(C)-\sum_{v\in F_0}l_C(v)\;\ge\;S(C)-f-m .
+\]
+Let $Q_1,\dots,Q_s$ be the vertex sets of the components of $G[C']$ and
+$F_i$ the set of vertices of $F_0$ with a neighbour in $Q_i$. Then
+$\sum_i m(Q_i,F_i)=m$, and using $|C'|+f=n_0-1$, $a_0-\theta_1=1$ and
+$m\le|C'|$,
+\[
+ \sum_{i}\Psi_{\theta_1}(Q_i,F_i)=S(C')-\theta_1|C'|+m
+ >a_0(|C'|+f)-f-m-\theta_1|C'|=|C'|-m+(a_0-1)f\ge0 .
+\]
+So $s\ge1$ and some $i$ has $\Psi_{\theta_1}(Q_i,F_i)>0$. Since $G[K]$ is
+connected and $Q_i$ contains no neighbour of $x_0$, some vertex of $F_0$ has a
+neighbour in $Q_i$; thus $F_i\ne\emptyset$ and $(Q_i,F_i)$ is a state for
+$(x_0)$.
+\end{proof}
+
+\begin{lemma}[One step]\label{lem:step}
+Let $(Q,F)$ be a state of level $\theta$ for an induced path $P$, where
+$\theta>2$ and
+\[
+  \theta':=\theta-1-\frac1{4(\theta-2)}\;\ge\;0 .
+\]
+Then there are $y\in F$ and a state of level $\theta'$ for the path $Py$.
+\end{lemma}
+
+\begin{proof}
+Let $D$ be the set of vertices of $Q$ with a neighbour in $F$, so
+$|D|=m:=m(Q,F)$, and write $\varphi=|F|$, $\sigma=S(Q)/|Q|$, $p=m/|Q|$ and
+$\varepsilon=\frac1{4(\theta-2)}$. The hypothesis $\Psi_\theta(Q,F)>0$ says
+$\sigma>\theta-p$.
+
+For $y\in F$ let $N_Q(y)=N(y)\cap Q$, $s_y=|N_Q(y)|\ge1$ and
+$L_y=\sum_{w\in N_Q(y)}l_Q(w)$. The sets $N_Q(y)$, $y\in F$, partition $D$,
+so $\sum_{y}s_y=m$ and $\sum_yL_y=S_D:=\sum_{w\in D}l_Q(w)$. Every $w\in Q$
+has at most one neighbour in each $N_Q(y)$, by Fact~\ref{fact:c4} applied to
+$w$ and $y$. Therefore every vertex of $Q$ has at most $\varphi$ neighbours in
+$D$, and
+\begin{equation}\label{eq:SD}
+  S_D\le\sum_{w\in D}\deg_Q(w)\le\varphi|D|+\varphi|Q\setminus D|
+  =\varphi|Q|,\qquad\text{and trivially}\quad S_D\le S(Q).
+\end{equation}
+
+Fix $y\in F$ and let $Q'=Q\setminus N_Q(y)$. Let $R_1,\dots,R_s$ be the vertex
+sets of the components of $G[Q']$ (possibly $s=0$), let $F'_j$ be the set of
+vertices of $N_Q(y)$ with a neighbour in $R_j$, and let $m'$ be the number of
+vertices of $Q'$ with a neighbour in $N_Q(y)$. Each such vertex loses exactly
+one neighbour when $N_Q(y)$ is deleted, so by Lemma~\ref{lem:Sfacts}(i)
+$S(Q')\ge S(Q)-L_y-m'$, while $\sum_jm(R_j,F'_j)=m'$. Hence
+\begin{equation}\label{eq:by}
+  \sum_{j}\Psi_{\theta'}(R_j,F'_j)=S(Q')-\theta'|Q'|+m'
+  \;\ge\;S(Q)-\theta'|Q|+\theta's_y-L_y\;=:\;b_y .
+\end{equation}
+Averaging over $y\in F$ and using \eqref{eq:SD} and $\theta'\ge0$,
+\[
+ \frac1\varphi\sum_{y\in F}b_y
+ =S(Q)-\theta'|Q|+\frac{\theta'm-S_D}{\varphi}
+ \;\ge\;|Q|\,B,\qquad
+ B:=\sigma-\theta'+\frac{\theta'p-\min\{\sigma,\varphi\}}{\varphi}.
+\]
+We claim $B>0$. Both cases below use the identity
+\begin{equation}\label{eq:key}
+  \varepsilon(\theta-2p)-p(1-p)\;\ge\;\varepsilon(\theta-2)-\tfrac14\;=\;0
+  \qquad(0\le p\le1).
+\end{equation}
+
+\emph{Case $\varphi\le\sigma$.} Then
+$B=\sigma-\theta'-1+\theta'p/\varphi\ge h(\sigma)$, where
+$h(s)=s-\theta'-1+\theta'p/s$. For $s\ge\theta-p$ we have
+$s^2\ge(\theta-1)^2>\theta-1>\theta'p$, so $h$ is increasing on
+$[\theta-p,\infty)$, and $\sigma>\theta-p$ gives $h(\sigma)>h(\theta-p)$. A
+direct expansion, using $\theta'=\theta-1-\varepsilon$, gives
+$(\theta-p)\,h(\theta-p)=\varepsilon(\theta-2p)-p(1-p)$, which is nonnegative
+by \eqref{eq:key}. Hence $B>0$.
+
+\emph{Case $\varphi>\sigma$.} Now $\varphi>\sigma>\theta-p>1$, so
+$\varphi\ge2$, and
+\[
+ B=\sigma\Bigl(1-\frac1\varphi\Bigr)-\theta'\Bigl(1-\frac p\varphi\Bigr)
+ >(\theta-p)\Bigl(1-\frac1\varphi\Bigr)-\theta'\Bigl(1-\frac p\varphi\Bigr)
+ =(1+\varepsilon-p)-\frac{\theta(1-p)+\varepsilon p}{\varphi}.
+\]
+As $\theta(1-p)+\varepsilon p\ge0$ and $\varphi>\theta-p>0$, the right side is
+at least
+\[
+ \frac{(1+\varepsilon-p)(\theta-p)-\theta(1-p)-\varepsilon p}{\theta-p}
+ =\frac{\varepsilon(\theta-2p)-p(1-p)}{\theta-p}\;\ge\;0
+\]
+by \eqref{eq:key}. Hence $B>0$.
+
+So $b_y>0$ for some $y\in F$. For this $y$, \eqref{eq:by} gives $s\ge1$ and an
+index $j$ with $\Psi_{\theta'}(R_j,F'_j)>0$. We check that $(R_j,F'_j)$ is a
+state for $Py$. The set $R_j\subseteq Q$ is nonempty and connected, contains
+no vertex of $P$ or neighbour of $P$, and contains no neighbour of $y$. Since
+$G[Q]$ is connected and $R_j\ne Q$, some vertex of $N_Q(y)$ has a neighbour in
+$R_j$, so $F'_j\ne\emptyset$. Finally each vertex of $F'_j$ lies in $Q$, so it
+is outside $Py$ and adjacent to no vertex of $P$, and it is adjacent to $y$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:linear}]
+Define $\theta_1=d-1-\frac1{d-1}$ and
+$\theta_{k+1}=\theta_k-1-\frac1{4(\theta_k-2)}$ as long as $\theta_k>2$, and
+let $K'$ be the largest integer such that $\theta_k\ge\frac94$ for all
+$1\le k\le K'$ (so $K'=0$ if $\theta_1<\frac94$). If $\theta\ge\frac94$ then
+$\frac1{4(\theta-2)}\le1$ and $\theta-1-\frac1{4(\theta-2)}\ge\frac14$, so
+Lemma~\ref{lem:step} applies at each of the levels
+$\theta_1,\dots,\theta_{K'}$. Starting from the state given by
+Lemma~\ref{lem:start} and applying Lemma~\ref{lem:step} $K'$ times, we obtain
+an induced path $P$ of order $K'+1$ with last vertex $x$ and a state $(Q,F)$
+for it. Take $y\in F$ and a neighbour $w\in Q$ of $y$. Then $Pyw$ is an induced
+path, because $w$ is adjacent to no vertex of $P$. Thus $p(G)\ge K'+3$.
+
+It remains to bound $K'$. The sequence decreases by at least $1$ at each step,
+so $\theta_k-2\ge\frac14+(K'-k)$ for $k\le K'$, and $K'<\theta_1<d$.
+Therefore
+\[
+ \sum_{k=1}^{K'}\frac1{4(\theta_k-2)}\le\sum_{j=0}^{K'-1}\frac1{4j+1}
+ \le1+\frac14\sum_{j=1}^{K'-1}\frac1j\le\frac54+\frac14\log d ,
+\]
+using $\sum_{j=1}^{n}1/j\le1+\log n$. Since $\theta_{K'+1}<\frac94$ and
+$\theta_{K'+1}=\theta_1-K'-\sum_{k\le K'}\frac1{4(\theta_k-2)}$, we get
+\[
+ K'>\theta_1-\frac94-\frac54-\frac14\log d\ge d-5-\frac14\log d ,
+\]
+because $\theta_1\ge d-\frac32$ for $d\ge3$. Hence
+$p(G)\ge K'+3>d-2-\frac14\log d$.
+\end{proof}
+
+\begin{remark}
+Evaluating the recursion exactly, with $K$ the number of steps for which
+Lemma~\ref{lem:step} applies, gives $p(G)\ge K+3$ with $K+3=d$ for
+$3\le d\le23$ and $K+3=d-1$ for $24\le d\le1384$. We do not know whether
+$l(G)>d$ forces an induced path of order $2d+1$ for every $d$. This would be
+best possible for $d=2$, where the Petersen graph has $l=3$ and $p=5$, and by
+Theorem~\ref{thm:main} it does hold for all sufficiently large $d$.
+\end{remark}
+
+We conclude this section with a short rooted companion bound that strengthens
+the elementary $k+2$ endpoint estimate to $k+3$ for all $k\ge 4$ without any
+$2$-connectivity hypothesis; at $k=4$ this reaches $2k-1=7$.
+
+\begin{proposition}[Rooted endpoint improvement]\label{prop:rooted}
+Let $G$ be a connected $C_4$-free graph with $|V(G)|\ge 2$, let $v\in V(G)$,
+and let $k\ge 4$ be an integer. If $\alpha(G[N(u)])\ge k$ for every
+$u\in V(G)\setminus\{v\}$, then $G$ contains an induced path starting at $v$
+of order at least $k+3$.
+\end{proposition}
+
+\begin{proof}
+Let $p$ be the maximum order of an induced path in $G$ starting at $v$, and
+let $Q=(q_1,\dots,q_p)$ be such a path with $q_1=v$. Since $G$ is connected
+and $|V(G)|\ge 2$, we have $p\ge 2$, so $q_p\ne v$ and hence
+$\alpha(G[N(q_p)])\ge k$.
+
+Because $G$ is $C_4$-free, $G[N(u)]$ has maximum degree at most~$1$ (a disjoint
+union of isolated vertices and edges) for every $u\in V(G)$. In particular, any
+independent set of $G[N(u)]$ extends to a maximum independent set of $G[N(u)]$.
+Thus there is an independent set $I_p\subseteq N(q_p)$ of size $k$ with
+$q_{p-1}\in I_p$. Note that $p\ge 3$: if $p=2$, then any vertex
+$x\in I_p\setminus\{q_1\}$ (which exists as $k\ge 4$) is non-adjacent to $q_1$
+and would extend $(q_1,q_2)$ to an induced path of order~$3$. Every vertex
+$x\in I_p\setminus\{q_{p-1}\}$ lies outside $V(Q)$ (as $Q$ is induced), is
+non-adjacent to $q_{p-1}$ (as $I_p$ is independent), and is non-adjacent to
+$q_{p-2}$ (since $q_{p-2}$ and $q_p$ already share the common neighbour
+$q_{p-1}$, forbidding a second by Fact~\ref{fact:c4}). By the maximality of
+$Q$, every $x\in I_p\setminus\{q_{p-1}\}$ has at least one neighbour in
+$\{q_1,\dots,q_{p-3}\}$. Distinct vertices in $I_p\setminus\{q_{p-1}\}$ share
+the common neighbour $q_p$ and therefore have disjoint neighbourhoods in
+$\{q_1,\dots,q_{p-3}\}$. Counting gives $p-3\ge |I_p\setminus\{q_{p-1}\}|=k-1$,
+so $p\ge k+2$.
+
+Suppose for contradiction that $p=k+2$. Since $k\ge 4$, we have $p\ge 6$, and
+the counting inequality above is tight: each $q_i$ ($1\le i\le p-3$) is the
+unique neighbour in $\{q_1,\dots,q_{p-3}\}$ of a unique vertex
+$u_i\in I_p\setminus\{q_{p-1}\}$. Set $a=p-5\ge 1$, so that $1\le a<a+1=p-4<p-3$.
+Consider the sequence
+\[
+  Q'\;=\;(q_1,\dots,q_{a+1},\,u_{a+1},\,q_p,\,q_{p-1},\,q_{p-2}).
+\]
+It has $(a+1)+4=p$ distinct vertices and all consecutive pairs are edges. Since
+$u_{a+1}$ has unique neighbour $q_{a+1}$ in $\{q_1,\dots,q_{p-3}\}$ and is
+non-adjacent to $q_{p-2}$ and $q_{p-1}$, while $Q$ is induced and $q_{p-3}$ is
+omitted, $Q'$ is an induced path of order $p$ starting at $v$ and ending at
+$q_{p-2}$.
+
+Note that $q_{p-2}\ne v$ (as $p-2\ge 4$), so $\alpha(G[N(q_{p-2})])\ge k$.
+Since $q_{p-3}$ and $q_{p-1}$ are non-adjacent neighbours of $q_{p-2}$, the
+observation above gives an independent set $I_{p-2}\subseteq N(q_{p-2})$ of
+size $k$ containing both $q_{p-3}$ and $q_{p-1}$. Applying the same counting
+argument to the longest rooted induced path $Q'$ at its endpoint $q_{p-2}$,
+every vertex of $I_{p-2}\setminus\{q_{p-1}\}$ lies outside $V(Q')$, is
+non-adjacent to $q_{p-1}$ and $q_p$, and has a unique neighbour in the prefix
+$S'=\{q_1,\dots,q_{a+1},u_{a+1}\}$ of $Q'$, giving a bijection between
+$I_{p-2}\setminus\{q_{p-1}\}$ and $S'$. Because $q_{p-3}\in I_{p-2}\setminus\{q_{p-1}\}$
+is adjacent to $q_{p-4}=q_{a+1}$, the unique vertex
+$z\in I_{p-2}\setminus\{q_{p-1}\}$ whose unique neighbour in $S'$ is $u_{a+1}$
+satisfies $z\ne q_{p-3}$.
+
+We claim that
+\[
+  W\;=\;(q_1,\dots,q_a,\,u_a,\,q_p,\,u_{a+1},\,z,\,q_{p-2},\,q_{p-3})
+\]
+is an induced path of order $a+6=p+1$ starting at $v$. First, its vertices are
+distinct: $q_1,\dots,q_a,q_{p-3},q_{p-2},q_p$ are distinct vertices of $Q$;
+$u_a,u_{a+1}\in I_p\setminus\{q_{p-1}\}$ are distinct and outside $V(Q)$; and
+$z\in I_{p-2}\setminus\{q_{p-1},q_{p-3}\}$ lies outside $V(Q')$ and differs
+from $q_{p-3}$ and $u_a$ (as $z\sim q_{p-2}$ whereas $u_a\not\sim q_{p-2}$).
+All consecutive pairs in $W$ are edges. It remains to check that $W$ has no
+chords:
+\begin{itemize}
+\item No chords lie among $\{q_1,\dots,q_a,q_{p-3},q_{p-2},q_p\}$ because $Q$ is
+induced and $a=p-5$.
+\item $u_a$ has unique neighbour $q_a$ in $\{q_1,\dots,q_{p-3}\}$, is
+non-adjacent to $q_{p-2}$ (by Fact~\ref{fact:c4} with $q_p,q_{p-1}$), and is
+non-adjacent to $u_{a+1}$ (as $u_a,u_{a+1}\in I_p$). Moreover $u_a\not\sim z$,
+for otherwise $(u_a,q_p,u_{a+1},z)$ would be a $4$-cycle.
+\item $u_{a+1}$ has unique neighbour $q_{a+1}\notin V(W)$ in
+$\{q_1,\dots,q_{p-3}\}$ and is non-adjacent to $q_{p-2}$.
+\item $z$ has unique neighbour $u_{a+1}$ in $S'\supseteq\{q_1,\dots,q_a\}$, is
+non-adjacent to $q_p$ (by Fact~\ref{fact:c4} with $q_{p-2},q_{p-1}$), and is
+non-adjacent to $q_{p-3}$ (as $z,q_{p-3}\in I_{p-2}$).
+\end{itemize}
+Thus $W$ is an induced path from $v$ of order $p+1$, contradicting the
+maximality of $p$. Hence $p\ge k+3$.
+\end{proof}
+
+%======================================================================
+\section{Concluding remarks}\label{sec:remarks}
+%======================================================================
+
+\subsection*{The upper bound}
+For a prime power $q$, the orthogonal polarity graph $ER_q$ has as vertices
+the $q^2+q+1$ points of the projective plane $PG(2,q)$, that is, the
+one-dimensional subspaces $\langle x\rangle$ of $\mathbb F_q^3$, with
+$\langle x\rangle\langle y\rangle$ an edge if $\langle x\rangle\ne\langle
+y\rangle$ and $x\cdot y=0$.
+
+\begin{proposition}\label{prop:upper}
+$ER_q$ is $C_4$-free, all its degrees lie in $\{q,q+1\}$, and
+$\alpha(ER_q)\le(q+1)(1+\sqrt q)$. Hence $p(ER_q)\le2(q+1)(1+\sqrt q)$, and
+the function $f$ of Section~\ref{sec:intro} satisfies $f(d)=O(d^{3/2})$.
+\end{proposition}
+
+\begin{proof}
+Let $n=q^2+q+1$ and let $A$ be the $n\times n$ symmetric $0/1$ matrix with
+$A_{xy}=1$ if and only if $x\cdot y=0$ (diagonal entries included). For
+distinct points $x,y$ the points orthogonal to both form the orthogonal
+complement of a $2$-dimensional space, which is a single point; and the points
+orthogonal to $x$ form a line, with $q+1$ points. Hence $A^2=qI+\mathbf J$,
+where $\mathbf J$ is the all-ones matrix, and $A\mathbf 1=(q+1)\mathbf 1$. In
+particular two distinct vertices have at most one common neighbour, so $ER_q$
+is $C_4$-free by Fact~\ref{fact:c4}, and the degree of $x$ is $q+1$ minus $1$
+if $x\cdot x=0$. On $\mathbf 1^\perp$, which is $A$-invariant, $A^2=qI$, so the
+eigenvalues of $A$ there are $\pm\sqrt q$.
+
+Let $S$ be an independent set, $s=|S|$, and write $\ind_S=(s/n)\mathbf 1+g$
+with $g\perp\mathbf 1$, $\|g\|^2=s-s^2/n$. As $A_{xy}=0$ for distinct
+$x,y\in S$, we get $\ind_S^{\top}A\ind_S\le s$, while
+$\ind_S^{\top}A\ind_S=(q+1)s^2/n+g^{\top}Ag\ge(q+1)s^2/n-\sqrt q\,(s-s^2/n)$.
+Therefore $(q+1)s/n\le1+\sqrt q$, and $s\le n(1+\sqrt q)/(q+1)\le(q+1)(1+\sqrt
+q)$. An induced path of order $m$ contains an independent set of size
+$\lceil m/2\rceil$, so $p(ER_q)\le2\alpha(ER_q)$. Finally, for real $d\ge1$
+Bertrand's postulate gives a prime $q$ with $d<q\le2\lceil d\rceil\le 4d$;
+$ER_q$ has average degree at least $q\ge d$, so
+$f(d)\le2(4d+1)(1+2\sqrt d)=O(d^{3/2})$.
+\end{proof}
+
+This eigenvalue bound is standard, and Mubayi and Williford \cite{MW} showed
+that it gives the correct order of magnitude of $\alpha(ER_q)$.
+
+\subsection*{\texorpdfstring{A barrier: the Ramsey numbers $r(C_4,K_m)$}{A barrier: the Ramsey numbers r(C4,Km)}}
+Write $r(C_4,K_m)$ for the least $N$ such that every $C_4$-free graph on $N$
+vertices has an independent set of size $m$. The best known bounds are
+\[
+  c\,\frac{m^{3/2}}{\log m}\;\le\; r(C_4,K_m)\;\le\;
+  C\Bigl(\frac{m}{\log m}\Bigr)^{2};
+\]
+the lower bound is due to Bohman and Keevash \cite{BK}, improving the bound
+$c(m/\log m)^{3/2}$ of Spencer \cite{Sp}, and the upper bound is attributed
+to Szemer\'edi in \cite{EFRS}, with a proof published by Caro, Li, Rousseau
+and Zhang \cite{CLRZ}. Erd\H{o}s conjectured that
+$r(C_4,K_m)=O(m^{2-\varepsilon})$ for some $\varepsilon>0$; see
+\cite{Erd81} and \cite{CG}. As far as we know this conjecture is open and the upper bound
+above has not been improved.
+
+Let $g(d)$ be the minimum of $\alpha(G)$ over all $C_4$-free graphs $G$ of
+average degree at least $d$. The function $g$ is nondecreasing, and
+$g(d)\ge f(d)/2$, because an induced path of order $m$ contains an independent
+set of size $\lceil m/2\rceil$. That $g(d)=\Omega(d\log d)$ is classical (it
+follows from \eqref{eq:aks} below and the fact that a $C_4$-free graph of
+average degree $d$ has at least $cd^2$ vertices);
+Theorem~\ref{thm:main} says that an independent set of this order can be
+found as every second vertex of an induced path. The next proposition shows
+that going beyond the order $d\log d$, even for independent sets, is at least
+as hard as improving the upper bound on $r(C_4,K_m)$.
+
+\begin{proposition}\label{prop:barrier}
+\begin{enumerate}
+\item[\textup{(a)}] If $g(d)/(d\log d)\to\infty$ as $d\to\infty$, then
+$r(C_4,K_m)=o(m^2/\log^2m)$.
+\item[\textup{(b)}] If there are $c,\varepsilon>0$ with
+$g(d)\ge c\,d^{1+\varepsilon}$ for all large $d$, then
+$r(C_4,K_m)=O\bigl(m^{2-\varepsilon/(1+\varepsilon)}\bigr)$.
+\end{enumerate}
+In particular both conclusions hold with $f$ in place of $g$ in the
+hypotheses.
+\end{proposition}
+
+\begin{proof}
+We use two standard lower bounds for the independence number of a $C_4$-free
+graph $G$ with $N$ vertices and average degree $d\ge2$. The first is
+Tur\'an's bound $\alpha(G)\ge N/(d+1)$. The second is
+\begin{equation}\label{eq:aks}
+  \alpha(G)\;\ge\; c_1\,\frac{N\log d}{d}
+\end{equation}
+for an absolute constant $c_1>0$. To see \eqref{eq:aks}, let $H$ be the
+subgraph induced by the vertices of degree at most $2d$; it has at least $N/2$
+vertices and maximum degree at most $\Delta=2d$. By Fact~\ref{fact:c4} a
+neighbour $u$ of a vertex $v$ has at most one neighbour inside $N(v)$, so the
+neighbourhood of $v$ in $H$ spans at most
+$\deg_H(v)/2\le\Delta^2/(2\Delta)$ edges, so the theorem of Alon, Krivelevich and Sudakov \cite{AKS} on graphs
+with sparse neighbourhoods gives $\chi(H)\le c_0\Delta/\log(2\Delta)$, and
+$\alpha(G)\ge\alpha(H)\ge|V(H)|/\chi(H)$.
+
+(a) Suppose the conclusion fails. Then there are $\delta>0$ and infinitely
+many $m$ with $r(C_4,K_m)>2\delta m^2/\log^2m$, and for each of these (if $m$
+is large) there is a $C_4$-free graph $G$ on
+$N=r(C_4,K_m)-1\ge\delta m^2/\log^2m$ vertices with $\alpha(G)<m$. Let $d$ be its average degree. By Tur\'an's bound
+$d\ge N/m-1\ge\sqrt m$ for large $m$, so $\log d\ge\frac12\log m$, and
+\eqref{eq:aks} gives
+\[
+  d\;>\;c_1\frac{N\log d}{m}\;\ge\;\frac{c_1\delta}{2}\cdot\frac{m}{\log m}
+  \;=:\;d_1 .
+\]
+For large $m$ we have $\log d_1\ge\frac12\log m$, hence
+$d_1\log d_1\ge c_1\delta m/4$. As $g$ is nondecreasing,
+\[
+  m\;>\;\alpha(G)\;\ge\;g(d)\;\ge\;g(d_1)\;=\;
+  \frac{g(d_1)}{d_1\log d_1}\cdot d_1\log d_1
+  \;\ge\;\frac{g(d_1)}{d_1\log d_1}\cdot\frac{c_1\delta}{4}\,m ,
+\]
+which is impossible for large $m$, since $d_1\to\infty$ and
+$g(d_1)/(d_1\log d_1)\to\infty$.
+
+(b) Let $G$ be a $C_4$-free graph on $N$ vertices with $\alpha(G)<m$ and
+average degree $d$, and let $d_0$ be such that $g(d)\ge cd^{1+\varepsilon}$
+for $d\ge d_0$. Tur\'an's bound gives $d>N/m-1$. If $N/m-1<d_0$ then
+$N<(d_0+1)m$. Otherwise
+$m>\alpha(G)\ge g(d)\ge g(N/m-1)\ge c\,(N/m-1)^{1+\varepsilon}$, so
+$N<m+m\,(m/c)^{1/(1+\varepsilon)}=O\bigl(m^{2-\varepsilon/(1+\varepsilon)}\bigr)$.
+\end{proof}
+
+Thus a lower bound for $f$ of larger order than $d\log d$, in the sense that
+$f(d)/(d\log d)\to\infty$, is impossible without
+improving the bound $r(C_4,K_m)=O(m^2/\log^2m)$, and a lower bound of order
+$d^{3/2}$ for $f$, which would match Proposition~\ref{prop:upper}, would give
+$r(C_4,K_m)=O(m^{5/3})$. We stress that this barrier concerns $C_4$-free
+graphs, in which triangles are allowed; we do not know of a comparable
+statement for graphs of girth at least $5$.
+
+\subsection*{Open problems}
+\begin{enumerate}
+\item Determine the order of magnitude of $f(d)$. We know
+$c\,d\log d\le f(d)\le C d^{3/2}$; by Proposition~\ref{prop:barrier}, a
+lower bound with $f(d)/(d\log d)\to\infty$ would improve the upper bound on
+$r(C_4,K_m)$.
+\item The polarity graphs contain triangles. What is the order of magnitude
+of the corresponding function for graphs of girth at least $5$? We do not
+know whether it is $O(d^{3/2})$. The question of Aravind et al.\ about induced
+cycles of length $\Omega(d^{3/2})$ at girth $5$, quoted in the introduction,
+is also open as far as we know.
+\item Does every $C_4$-free graph of chromatic number $\chi$ (or of minimum
+degree $d$) contain an induced \emph{cycle} of length $\Omega(\chi\log\chi)$
+(respectively $\Omega(d\log d)$)? For regular $C_4$-free graphs the
+chromatic version is \cite[Theorem~8]{ACP}. Our method produces paths, not
+cycles.
+\item Our argument requires $k\ge2^{256}$, an artefact of crude estimates in
+Section~\ref{sec:random}. Lowering this threshold substantially is an open
+problem; we make no claim about the range in which a bound of the form
+$c\,d\log d$ with a reasonable constant begins to hold. Likewise,
+Corollary~\ref{cor:wow} makes no claim about Conjecture~133 of
+\emph{Written on the Wall II} for graphs with $l(G)<2^{257}+4$.
+\end{enumerate}
+
+\appendix
+
+%======================================================================
+\section{The numerical inequalities}\label{app:numerics}
+\renewcommand{\theequation}{A\arabic{equation}}
+%======================================================================
+
+Here $k\ge2^{256}$ is an integer and $L=\log k\ge256\log2>177.44$. The
+quantities $T,M,\Delta,C,b,B,q,\rho_i,h_i,R,E_0$ are as in
+Sections~\ref{sec:reduce} and~\ref{sec:random}. Every inequality is proved
+analytically for all $k\ge2^{256}$. Where we reduce to an inequality of the
+form $k^{a}\ge c\,L^m$ with $a>0$, we check it at $k=2^{256}$ and note that
+$k\mapsto k^a/L^m$ is increasing for $L>m/a$ (its logarithmic derivative in
+$L$ is $a-m/L$), which holds for $L\ge177$ in every case below.
+
+\begin{equation}\label{A:T}
+ 4k+13\le T\le k^2 .
+\end{equation}
+Indeed $T\ge kL/40-1\ge(256\log2/40)k-1>4.436k-1\ge4k+13$, as $0.436k\ge14$;
+and $T\le kL/40\le k^2$ since $L\le k$.
+
+\begin{equation}\label{A:Delta}
+ 4T(T+M)\le\Delta=k^{10}.
+\end{equation}
+By \eqref{A:T}, $M=4T^3\le4k^6$ and $T+M\le5k^6$, so $4T(T+M)\le20k^8\le k^{10}$.
+
+\begin{equation}\label{A:sep}
+ T(\Delta+1)<k^{24},\qquad C\le k^{25},\qquad 4C/k^{24}<1 .
+\end{equation}
+By \eqref{A:T}, $T(\Delta+1)\le k^2\cdot2k^{10}$ and
+$C=T(\Delta+1)\Delta\le2k^{22}$; so $4C/k^{24}\le8k^{-2}<1$.
+
+\begin{equation}\label{A:params}
+ \text{the six inequalities in \eqref{eq:params}.}
+\end{equation}
+(i) $k^{1/3}\le b\le k^{1/3}+1\le2k^{1/3}$. (ii) $T\le Bb$ by the definition
+of $B$. (iii) $B\le T/b+1\le kL/(40k^{1/3})+1\le k^{2/3}L$. (iv)
+$q=2b/k\le4k^{-2/3}\le1/100$. (v) Since $-\log(1-q)=\sum_{m\ge1}q^m/m\le
+q/(1-q)$ and $Bq\le(T/b+1)(2b/k)=2T/k+2b/k\le L/20+4k^{-2/3}$, we get for
+$i\le B$
+\[
+ -\log\rho_i\le -\log\rho_B\le\frac{L/20+4k^{-2/3}}{0.99}\le\frac L{16},
+\]
+because $L/16-L/19.8>0.0119\,L>2.1$ while $4k^{-2/3}/0.99<1$. Hence
+$\rho_i\ge k^{-1/16}$. (vi) By (i) and (v), $b\le2k^{1/3}\le k^{15/16}/20\le
+\rho_ik/20$, as $k^{29/48}\ge40$.
+
+\begin{equation}\label{A:av}
+ \frac1h+(b-2)\frac{1.1\rho^2k}{h^2}\le q\qquad(\rho=\rho_i,\ h=0.85\rho k,\ i\le B).
+\end{equation}
+By \eqref{A:params}(v), $h\ge0.85k^{15/16}$, so $1/h\le1.18k^{-15/16}\le
+0.4k^{-2/3}\le0.4b/k$, using $k^{13/48}\ge2.95$. Also
+$1.1\rho^2k/h^2=1.1/(0.7225k)<1.53/k$. Hence the left side is at most
+$(0.4b+1.53b)/k<2b/k=q$.
+
+\begin{equation}\label{A:E0}
+ \max\Bigl\{1,\ k\Bigl(\eta+\frac2h+\frac{2b}{h^2}\Bigr)\Bigr\}\le E_0=100k^{1/16},
+ \qquad \eta=\frac1h+\frac b{h^2}+\frac{b^2}{h^2}+3q^2 .
+\end{equation}
+We have $k(\eta+2/h+2b/h^2)=3k/h+3kb/h^2+kb^2/h^2+3kq^2$. With
+$h\ge0.85k^{15/16}$, $b\le2k^{1/3}$, $q\le4k^{-2/3}$: $3k/h\le3.53k^{1/16}$;
+$3kb/h^2\le 3\cdot1.39\cdot2\,k^{1+1/3-15/8}\le1$;
+$kb^2/h^2\le1.39\cdot4\,k^{1+2/3-15/8}\le1$; $3kq^2\le48k^{-1/3}\le1$. So the
+left side is at most $3.53k^{1/16}+3\le100k^{1/16}$.
+
+\begin{equation}\label{A:mgf}
+ 4b+4.5b^2\le16b^2 .
+\end{equation}
+Since $b\ge1$, $4b\le4b^2$ and $4b+4.5b^2\le8.5b^2$.
+
+\begin{equation}\label{A:2R}
+ 0.1\rho_i^2k\ge2R\quad(i\le B).
+\end{equation}
+By \eqref{A:params}(v), $0.1\rho_i^2k\ge0.1k^{7/8}=2R$.
+
+\begin{equation}\label{A:BE}
+ BE_0\le R .
+\end{equation}
+By \eqref{A:params}(iii), $BE_0\le100k^{2/3+1/16}L=100k^{35/48}L$, and
+$R=k^{42/48}/20$; so it suffices that $k^{7/48}\ge2000L$. At $k=2^{256}$,
+$k^{7/48}=2^{112/3}>1.7\cdot10^{11}$ and $2000L<3.6\cdot10^{5}$; the ratio
+$k^{7/48}/L$ is increasing for $L>48/7$.
+
+\begin{equation}\label{A:s}
+ 2bs\le1\quad\text{for } s=R/(32Bb^2).
+\end{equation}
+Here $2bs=R/(16Bb)\le R/(16T)\le k^{7/8}/(320\cdot4k)<1$ by \eqref{A:params}(ii)
+and \eqref{A:T}.
+
+\begin{equation}\label{A:tail}
+ \frac{R^2}{64Bb^2}\ge\frac{k^{5/12}}{102400\,L}>52L .
+\end{equation}
+By \eqref{A:params}(i),(iii), $Bb^2\le k^{2/3}L\cdot4k^{2/3}=4k^{4/3}L$, and
+$R^2=k^{7/4}/400$; so $R^2/(64Bb^2)\ge k^{7/4-4/3}/(400\cdot64\cdot4\,L)=
+k^{5/12}/(102400L)$. The second inequality is $k^{5/12}>5324800\,L^2$. At
+$k=2^{256}$, $k^{5/12}=2^{320/3}>10^{32}$ and $5324800L^2<1.7\cdot10^{11}$; the
+ratio $k^{5/12}/L^2$ is increasing for $L>24/5$. Consequently
+$\exp(-R^2/(64Bb^2))<e^{-52L}=k^{-52}$.
+
+\begin{equation}\label{A:B}
+ B\le k^2,\qquad k^{48}\cdot k^2\cdot k^{-52}<1 .
+\end{equation}
+By \eqref{A:params}(iii), $B\le k^{2/3}L\le k^2$; the second is $k^{-2}<1$.
+
+\begin{equation}\label{A:cor}
+ \Bigl\lfloor\frac{k\log k}{40}\Bigr\rfloor\ge\frac{d\log d}{100}
+ \qquad\text{for real } d\ge2^{258},\ k=\lfloor(d-4)/2\rfloor .
+\end{equation}
+Here $k\ge(d-6)/2\ge0.49d$ and $\log k\ge\log d-\log(1/0.49)\ge\log d-0.72
+\ge0.99\log d$, since $\log d\ge258\log2>178$. Hence $\lfloor k\log k/40\rfloor
+\ge(0.49\cdot0.99/40)\,d\log d-1\ge0.0121\,d\log d-1\ge0.01\,d\log d$.
+
+\begin{equation}\label{A:chi}
+ \frac{(\chi-1)\log(\chi-1)}{100}-1\ge\frac{\chi\log\chi}{200}
+ \qquad\text{for } \chi\ge2^{258}+1 .
+\end{equation}
+For such $\chi$, $(\chi-1)/\chi\ge0.999$ and $\log(\chi-1)/\log\chi\ge0.999$, so
+the left side is at least $0.0099\,\chi\log\chi-1\ge0.005\,\chi\log\chi$, as
+$0.0049\,\chi\log\chi\ge1$.
+
+\begin{remark}
+As an independent sanity check (not part of the proof), all inequalities of
+Sections~\ref{sec:cut}--\ref{sec:random}, in their unsimplified form,
+were evaluated in exact integer and $250$-digit decimal arithmetic at
+$k=2^{256},2^{257},2^{300},2^{512},2^{1024}$; all hold. For instance, at
+$k=2^{256}$ one has $\rho_B\approx1.40\cdot10^{-4}$ against
+$k^{-1/16}\approx1.53\cdot10^{-5}$, and $BE_0/R\approx5.1\cdot10^{-8}$.
+\end{remark}
+
+%======================================================================
+\section*{Acknowledgments and Use of Automated Tools}
+The author directed the problem formulation, proof strategy, literature checks, and verification pipeline, and takes full responsibility for the mathematical content of this paper. Large language models and automated reasoning workflows (including OpenAI Codex/GPT, Anthropic Claude, and Google Gemini systems) were used to assist with proof exploration, drafting, and adversarial review. Every mathematical step, citation, and bound in this manuscript was independently audited and verified line by line by the author.
+
+\begin{thebibliography}{99}
+
+\bibitem{AKS}
+N.~Alon, M.~Krivelevich and B.~Sudakov, \emph{Coloring graphs with sparse
+neighborhoods}, J. Combin. Theory Ser. B \textbf{77} (1999), 73--82.
+
+\bibitem{ACP}
+N.~R. Aravind, S.~Cambie, W.~Cames van Batenburg, R.~de Joannis de Verclos,
+R.~J. Kang and V.~Patel, \emph{Structure and colour in triangle-free graphs},
+Electron. J. Combin. \textbf{28}(2) (2021), Paper No.~P2.47,
+doi:10.37236/9267; arXiv:1912.13328.
+
+\bibitem{BK}
+T.~Bohman and P.~Keevash, \emph{The early evolution of the $H$-free process},
+Invent. Math. \textbf{181} (2010), 291--336.
+
+\bibitem{CLRZ}
+Y.~Caro, Y.~Li, C.~C. Rousseau and Y.~Zhang, \emph{Asymptotic bounds for some
+bipartite graph: complete graph Ramsey numbers}, Discrete Math.
+\textbf{220} (2000), 51--56.
+
+\bibitem{CG}
+F.~Chung and R.~Graham, \emph{Erd\H{o}s on Graphs: His Legacy of Unsolved
+Problems}, A K Peters, 1998.
+
+\bibitem{DLKM}
+S.~Diskin, L.~Lichev, M.~Krivelevich and I.~Markbreit, \emph{Long induced
+cycles in pseudorandom graphs}, arXiv:2609.06176.
+
+\bibitem{DGK}
+N.~Dragani\'c, S.~Glock and M.~Krivelevich, \emph{Short proofs for long
+induced paths}, arXiv:2106.08975.
+
+\bibitem{DK}
+N.~Dragani\'c and P.~Keevash, \emph{Long induced paths in expanders},
+Combin. Probab. Comput. \textbf{34} (2025), 276--282; arXiv:2402.02256.
+
+\bibitem{Erd81}
+P.~Erd\H{o}s, \emph{On the combinatorial problems which I would most like to
+see solved}, Combinatorica \textbf{1} (1981), 25--42.
+
+\bibitem{EFRS}
+P.~Erd\H{o}s, R.~J. Faudree, C.~C. Rousseau and R.~H. Schelp, \emph{On
+cycle-complete graph Ramsey numbers}, J. Graph Theory \textbf{2} (1978),
+53--64.
+
+\bibitem{ESS}
+P.~Erd\H{o}s, M.~Saks and V.~T. S\'os, \emph{Maximum induced trees in graphs},
+J. Combin. Theory Ser. B \textbf{41} (1986), 61--79.
+
+\bibitem{GH}
+A.~Gir\~ao and Z.~Hunter, \emph{Induced subdivisions of $K_{d+1}$ in graphs of
+high girth}, arXiv:2603.09521.
+
+\bibitem{HMMS}
+Z.~Hunter, A.~Milojevi\'c, P.~Morawski and B.~Sudakov, \emph{Nearly tight
+bounds for induced subdivisions}, arXiv:2607.06444.
+
+\bibitem{HMST}
+Z.~Hunter, A.~Milojevi\'c, B.~Sudakov and I.~Tomon, \emph{Long induced paths
+in $K_{s,s}$-free graphs}, arXiv:2411.19173.
+
+\bibitem{KW}
+P.~Kuang and Y.~Wang, \emph{Induced subdivisions in graphs of large girth},
+arXiv:2605.17218.
+
+\bibitem{MW}
+D.~Mubayi and J.~Williford, \emph{On the independence number of the
+Erd\H{o}s--R\'enyi and projective norm graphs and a related hypergraph},
+J. Graph Theory \textbf{56}(2) (2007), 113--127.
+
+\bibitem{Sp}
+J.~Spencer, \emph{Asymptotic lower bounds for Ramsey functions}, Discrete
+Math. \textbf{20} (1977), 69--76.
+
+\bibitem{WW}
+L.~Wang and X.~Wang, \emph{Spread methods for induced cycles},
+arXiv:2609.06481.
+
+\end{thebibliography}
+
+\end{document}

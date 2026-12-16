@@ -1,0 +1,31 @@
+{
+  "title": "Long induced paths in C₄-free graphs",
+  "creators": [
+    {
+      "name": "Russell, Alexander J. D.",
+      "given_name": "Alexander J. D.",
+      "family_name": "Russell",
+      "orcid": "0009-0005-1759-4460"
+    }
+  ],
+  "resource_type": "Publication / Preprint",
+  "version": "1.0.0",
+  "language": "English",
+  "publisher": "Zenodo",
+  "description": "For every integer k ≥ 2²⁵⁶, every finite C₄-free graph of average degree at least 2k + 4 contains an induced path on at least ⌊k log k / 40⌋ vertices. This gives a lower bound of order d log d in terms of average degree d. The proof combines a degeneracy argument, a non-backtracking random walk across an unbalanced cut and a random greedy process with additional deletions. Consequences include a bound of order χ log χ for graphs of girth at least five and a restricted case of Conjecture 133 of Written on the Wall II.",
+  "keywords": [
+    "induced paths",
+    "C4-free graphs",
+    "average degree",
+    "girth",
+    "chromatic number",
+    "probabilistic combinatorics",
+    "extremal graph theory"
+  ],
+  "licenses": [
+    {
+      "id": "CC-BY-4.0",
+      "scope": "Manuscript and explanatory text"
+    }
+  ]
+}
